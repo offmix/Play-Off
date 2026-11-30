@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>プレイ中 - Play Off!</title>
+  <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #101114;
+      --topbar: #191a1f;
+      --surface: #1d1f25;
+      --border: #2a2c33;
+      --text: #f5f5f7;
+      --muted: #a4a6ae;
+      --accent: #4a8cff;
+      --accent-strong: #246af1;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 22px;
+      background: var(--topbar);
+      border-bottom: 1px solid #25262c;
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 10px;
+      background: #292b32;
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      background: #383b45;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.15rem;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      color: white;
+    }
+
+    .brand img {
+      width: 31px;
+      height: 31px;
+      object-fit: contain;
+    }
+
+    .page-label {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    main {
+      width: min(1500px, 100%);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .game-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      max-height: calc(100vh - 170px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #08090c;
+    }
+
+    .game-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #08090c;
+    }
+
+    .game-frame:fullscreen {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+      background: #000;
+    }
+
+    .game-frame:fullscreen iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    .game-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .game-title {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .game-subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .control-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #292b32;
+      color: white;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .control-button:hover {
+      background: #383b45;
+    }
+
+    .control-button.primary {
+      border-color: var(--accent-strong);
+      background: var(--accent-strong);
+    }
+
+    .control-button.primary:hover {
+      filter: brightness(1.12);
+    }
+
+    .control-button svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .error {
+      display: none;
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .error h2 {
+      margin: 0 0 10px;
+      color: white;
+    }
+
+    .error p {
+      margin: 0 0 20px;
+    }
+
+    .error a {
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        height: 60px;
+        padding: 0 12px;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 1rem;
+      }
+
+      .page-label {
+        display: none;
+      }
+
+      main {
+        padding: 12px;
+      }
+
+      .game-frame {
+        aspect-ratio: 16 / 10;
+        min-height: 220px;
+        max-height: none;
+      }
+
+      .game-info {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .control-button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="back-button" href="index.html" aria-label="ホームに戻る">←</a>
+
+    <a class="brand" href="index.html">
+      <img src="image/favicon.svg" alt="">
+      <span>Play Off!</span>
+    </a>
+
+    <span class="page-label">GAME PLAYER</span>
+  </header>
+
+  <main>
+    <div class="game-frame" id="gameFrame">
+      <iframe
+        id="game"
+        title="ゲーム画面"
+        allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write"
+        allowfullscreen
+        loading="eager"
+      ></iframe>
+    </div>
+
+    <section class="game-info">
+      <div>
+        <h1 class="game-title" id="gameTitle">ゲームを読み込み中...</h1>
+        <p class="game-subtitle">Play Off! GAME PLAYER</p>
+      </div>
+
+      <div class="controls">
+        <button class="control-button" id="homeButton" type="button">
+          ホームに戻る
+        </button>
+
+        <button class="control-button primary" id="fullscreenButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z"/>
+          </svg>
+          <span>全画面表示</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="error" id="error">
+      <h2>ゲームを読み込めませんでした</h2>
+      <p>ゲームのURLが正しいか確認してください。</p>
+      <a href="index.html">ホームに戻る</a>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+
+    const gamePath = params.get('game');
+    const gameTitle = params.get('title') || 'Play Off!';
+
+    const gameFrame = document.getElementById('gameFrame');
+    const game = document.getElementById('game');
+    const title = document.getElementById('gameTitle');
+    const error = document.getElementById('error');
+
+    const fullscreenButton = document.getElementById('fullscreenButton');
+    const homeButton = document.getElementById('homeButton');
+
+    title.textContent = gameTitle;
+    document.title = gameTitle + ' - Play Off!';
+
+    // ゲームURLを読み込む
+    if (gamePath) {
+      try {
+        const decodedPath = decodeURIComponent(gamePath);
+        const safePath = new URL(decodedPath, location.href);
+
+        // 同じサイト内のゲームだけを許可
+        if (safePath.origin !== location.origin) {
+          throw new Error('Invalid game URL');
+        }
+
+        game.src = safePath.href;
+
+        game.addEventListener('error', () => {
+          error.style.display = 'block';
+          gameFrame.style.display = 'none';
+        });
+      } catch (e) {
+        gameFrame.style.display = 'none';
+        error.style.display = 'block';
+        console.error(e);
+      }
+    } else {
+      gameFrame.style.display = 'none';
+      error.style.display = 'block';
+    }
+
+    // 全画面表示
+    fullscreenButton.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await gameFrame.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (e) {
+        console.error('全画面表示に失敗しました:', e);
+      }
+    });
+
+    // 全画面状態に応じてボタン表示を変更
+    document.addEventListener('fullscreenchange', () => {
+      const isFullscreen = !!document.fullscreenElement;
+
+      fullscreenButton.querySelector('span').textContent =
+        isFullscreen ? '全画面を終了' : '全画面表示';
+    });
+
+    // ホームへ戻る
+    homeButton.addEventListener('click', () => {
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
