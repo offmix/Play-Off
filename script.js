@@ -1,5 +1,5 @@
 // ゲーム一覧はこのファイル内で管理します。
-// 人気ゲームは popularGamePaths にパスを追加して手動で選びます。
+// 人気ゲームは popularGamePaths にパスを追加して手動で選ぶゾ
 // ゲームを複数の特集に表示する場合は additionalSections にパスとセクション名を追加します。
 const sectionConfig = {
   popularGamePaths: [Games/Brawl Simulator 3D.html,Games/Mr.Racer.html,Games/subway-surfers.html,Games/Super Star Car.html],
