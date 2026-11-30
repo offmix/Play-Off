@@ -37,7 +37,8 @@ const games = [
   { id: 36, title: 'Level Devil', genre: 'casual', path: 'Games/LevelDevil.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTArhNxJlGnHOJe0rdJ6H3eK34DP7ZFboC5IdBtbCnB9A&s=10' },
   { id: 37, title: 'Rally Point', genre: 'racing', path: 'Games/RallyPoint.html', thumb: 'https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=94,height=94,fit=cover,f=auto/5fff9b2f-5721-42d2-8df8-bee022e77f15/rally-point-5-logo.png' },
   { id: 38, title: 'Smash Karts', genre: 'racing', path: 'Games/Smash Karts.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBV1_BjxQ.png' },
-  { id: 39, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBVR_BjxQ.png' }
+  { id: 39, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBVR_BjxQ.png' },
+　{ id: 40, title: 'AquaPark.io', genre: 'iogame', path: 'Games/Aquapark.io', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQBlV_BjxQ.png' }
 
 ];
 
