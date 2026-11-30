@@ -54,7 +54,9 @@ button, input { font: inherit; }
 .games-grid { display: grid; grid-auto-columns: minmax(190px, 1fr); grid-auto-flow: column; gap: 14px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 12px; scroll-snap-type: x proximity; scrollbar-color: #44464f transparent; scrollbar-width: thin; }
 .game-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 13px; background: var(--surface); scroll-snap-align: start; transition: transform .18s ease, background .18s ease; }
 .game-card:hover { z-index: 1; transform: translateY(-4px); background: var(--surface-hover); }
-.game-thumbnail { aspect-ratio: 16 / 10; width: 100%; background-color: #292b32; background-position: center; background-size: cover; }
+.game-thumbnail { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 10; width: 100%; background-color: #292b32; background-position: center; background-size: cover; }
+.game-thumbnail span { color: #8a8d98; font-size: 1.6rem; font-weight: 800; letter-spacing: .02em; }
+.game-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .game-info { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 12px; }
 .game-title { min-width: 0; margin: 0; overflow: hidden; font-size: .9rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .game-genre { display: none; }
