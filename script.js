@@ -48,7 +48,8 @@ const games = [
 { id: 46, title: 'Rocket Goal.io', genre: 'iogame', path: 'Games/Rocket Goal.io.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RcAl1_BjxQ.png' },
 { id: 47, title: '1v1.lol', genre: 'Shooting', path: 'Games/1v1.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRCkMhGDU.png' },
 { id: 48, title: 'A Small World Cup', genre: 'sport', path: 'Games/A Small World Cup.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQAVh_BjxQ.png' },
-{ id: 49, title: 'CG FC 25', genre: 'sport', path: 'Games/CG FC 25.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBF5_BjxQ.png' }
+{ id: 49, title: 'CG FC 25', genre: 'sport', path: 'Games/CG FC 25.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBF5_BjxQ.png' },
+{ id: 50, title: 'Super Hot', genre: 'Shooting', path: 'Games/Superhot.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAV5_BjxQ.png' }
 
 ];
 
