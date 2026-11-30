@@ -24,14 +24,11 @@
     </label>
     <a class="header-link" href="https://forms.gle/kG2yhXak9CqULdQ39" target="_blank" rel="noopener noreferrer">ゲームをリクエスト</a>
   </header>
-
   <div class="app-layout">
     <aside class="sidebar" id="sidebar" aria-label="ゲームカテゴリ">
       <div class="sidebar-heading">ゲームを探す</div>
       <nav class="category-buttons" aria-label="カテゴリ">
-        <button class="category-btn active" data-genre="all" type="button" aria-pressed="true">
-          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"/></svg><span>すべて</span>
-        </button>
+        <button class="category-btn active" data-genre="all" type="button" aria-pressed="true"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"/></svg><span>すべて</span></button>
         <button class="category-btn" data-genre="action" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-10 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>アクション</span></button>
         <button class="category-btn" data-genre="racing" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99ZM6.5 16A1.5 1.5 0 1 1 6.5 13a1.5 1.5 0 0 1 0 3Zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM5 11l1.5-4h11L19 11H5Z"/></svg><span>レーシング</span></button>
         <button class="category-btn" data-genre="casual" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h2l1.5-3h11L20 18h1c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2ZM7 14H5v-2H3v-2h2V8h2v2h2v2H7v2Zm8-1.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5Zm3-2c-.83 0-1.5-.67-1.5-1.5S17.17 7.5 18 7.5s1.5.67 1.5 1.5S18.83 10.5 18 10.5Z"/></svg><span>カジュアル</span></button>
@@ -44,23 +41,12 @@
       </nav>
       <div class="sidebar-note">好きなゲームを見つけよう</div>
     </aside>
-
     <main class="content">
-      <section class="welcome" aria-labelledby="welcome-title">
-        <p class="eyebrow">PLAY OFF! GAME PORTAL</p>
-        <h1 id="welcome-title">遊びたいゲームを見つけよう</h1>
-        <p>気になるゲームを選んで、ブラウザですぐにプレイ。</p>
-      </section>
+      <section class="welcome" aria-labelledby="welcome-title"><p class="eyebrow">PLAY OFF! GAME PORTAL</p><h1 id="welcome-title">遊びたいゲームを見つけよう</h1><p>気になるゲームを選んで、ブラウザですぐにプレイ。</p></section>
       <div id="allGamesContainer" aria-live="polite"></div>
-      <section class="no-results" id="noResults" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 5.3 8.1 6 6 0 0 0 6 20h13a5 5 0 0 0 .35-9.96ZM15 13l-4 4-2-2-1.41 1.41L11 19.83l5.41-5.42L15 13Z"/></svg>
-        <h2>検索結果が見つかりません</h2>
-        <p>別のキーワードで試してみてください。</p>
-      </section>
+      <section class="no-results" id="noResults" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 5.3 8.1 6 6 0 0 0 6 20h13a5 5 0 0 0 .35-9.96ZM15 13l-4 4-2-2-1.41 1.41L11 19.83l5.41-5.42L15 13Z"/></svg><h2>検索結果が見つかりません</h2><p>別のキーワードで試してみてください。</p></section>
     </main>
   </div>
-
   <script src="script.js"></script>
-  <script src="section-config.js"></script>
 </body>
 </html>
