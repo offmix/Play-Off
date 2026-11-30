@@ -101,12 +101,28 @@ function createGameCard(game) {
       <span class="card-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
     </div></a>`;
 }
-function createSection(title, sectionGames, extraClass = '') {
-  if (!sectionGames.length) return '';
-  return `<section class="game-section ${extraClass}" aria-label="${escapeHTML(title)}">
-    <div class="section-heading"><h2>${escapeHTML(title)}</h2><span class="section-count">${sectionGames.length}</span></div>
-    <div class="games-grid">${sectionGames.map(createGameCard).join('')}</div>
-  </section>`;
+
+function createGameCard(game) {
+  const title = escapeHTML(game.title);
+  const path = escapeHTML(game.path);
+  const thumb = game.thumb ? escapeHTML(game.thumb) : '';
+  const initials = escapeHTML([...game.title].slice(0, 2).join(''));
+
+  return `<a href="${path}" class="game-card" target="_blank" rel="noopener noreferrer" aria-label="${title}をプレイ">
+    <div class="game-thumbnail game-thumbnail-fallback" aria-hidden="true">
+      <span>${initials}</span>
+      ${thumb ? `<img src="${thumb}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+    </div>
+    <div class="game-info">
+      <h3 class="game-title">${title}</h3>
+      <span class="game-genre">${escapeHTML(getGenreLabel(game.genre))}</span>
+      <span class="card-open" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>
+      </span>
+    </div>
+  </a>`;
+}
+
 }
 function renderGames() {
   const term = searchInput.value.trim().toLocaleLowerCase('ja');
