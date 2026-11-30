@@ -1,6 +1,12 @@
+
+// =====================================================
+// Play Off! - Game List
+// =====================================================
+
 // ゲーム一覧はこのファイル内で管理します。
 // 人気ゲームは popularGamePaths にパスを追加して手動で選ぶゾ
 // ゲームを複数の特集に表示する場合は additionalSections にパスとセクション名を追加します。
+
 const sectionConfig = {
   popularGamePaths: [
     'Games/Brawl Simulator 3D.html',
@@ -12,6 +18,10 @@ const sectionConfig = {
     // 'Games/Example.html': ['おすすめ', '特集']
   }
 };
+
+// =====================================================
+// GAME DATA
+// =====================================================
 
 const games = [
   { id: 1, title: 'Brawl Stars 3D', genre: 'action', path: 'Games/Brawl Simulator 3D.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTB1h_BjxQ.png' },
@@ -71,59 +81,95 @@ const games = [
   { id: 55, title: 'Subway Surfers', genre: 'casual', path: 'Games/subway-surfers.html', thumb: 'https://truffled.lol/png/games/sub.webp' }
 ];
 
+// =====================================================
+// GENRE SETTINGS
+// =====================================================
+
 const genreLabels = {
-  action: 'アクション', racing: 'レーシング', casual: 'カジュアル',
-  simulator: 'シミュレーター', iogame: 'ioゲーム', puzzle: 'パズル',
-  horror: 'ホラー', sport: 'スポーツ', shooting: 'シューティング'
+  action: 'アクション',
+  racing: 'レーシング',
+  casual: 'カジュアル',
+  simulator: 'シミュレーター',
+  iogame: 'ioゲーム',
+  puzzle: 'パズル',
+  horror: 'ホラー',
+  sport: 'スポーツ',
+  shooting: 'シューティング'
 };
-const genreOrder = ['action', 'racing', 'casual', 'iogame', 'horror', 'sport', 'simulator', 'puzzle', 'shooting'];
+
+const genreOrder = [
+  'action',
+  'racing',
+  'casual',
+  'iogame',
+  'horror',
+  'sport',
+  'simulator',
+  'puzzle',
+  'shooting'
+];
+
+// =====================================================
+// DOM ELEMENTS
+// =====================================================
+
 const container = document.getElementById('allGamesContainer');
 const searchInput = document.getElementById('searchInput');
 const noResults = document.getElementById('noResults');
 const categoryButtons = [...document.querySelectorAll('.category-btn')];
+
 let activeGenre = 'all';
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[character]);
-}
+// =====================================================
+// UTILITY
+// =====================================================
+
 function getGenreLabel(genre) {
-  return genreLabels[genre.toLowerCase()] || 'その他';
+  const normalized = String(genre || '').toLowerCase();
+  return genreLabels[normalized] || 'その他';
 }
+
+// =====================================================
+// GAME CARD
+// =====================================================
 
 function createGameCard(game) {
-  const title = escapeHTML(game.title);
-  const path = escapeHTML(game.path);
-  const initials = escapeHTML([...game.title].slice(0, 2).join(''));
-
   const card = document.createElement('a');
+
   card.href = game.path;
   card.className = 'game-card';
   card.target = '_blank';
   card.rel = 'noopener noreferrer';
   card.setAttribute('aria-label', `${game.title}をプレイ`);
 
+  // サムネイル領域
   const thumbnail = document.createElement('div');
   thumbnail.className = 'game-thumbnail game-thumbnail-fallback';
   thumbnail.setAttribute('aria-hidden', 'true');
 
+  // 画像が読み込めない場合の代替表示
   const fallback = document.createElement('span');
-  fallback.textContent = initials;
+  fallback.textContent = [...game.title].slice(0, 2).join('');
   thumbnail.appendChild(fallback);
 
+  // サムネイル画像
   if (game.thumb) {
     const img = document.createElement('img');
+
     img.src = game.thumb;
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
 
-    img.onerror = () => img.remove();
+    // 読み込み失敗時は画像を取り除く
+    img.onerror = () => {
+      img.remove();
+    };
 
     thumbnail.appendChild(img);
   }
 
+  // ゲーム情報
   const info = document.createElement('div');
   info.className = 'game-info';
 
@@ -138,92 +184,231 @@ function createGameCard(game) {
   const open = document.createElement('span');
   open.className = 'card-open';
   open.setAttribute('aria-hidden', 'true');
-  open.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>';
+
+  open.innerHTML = `
+    <svg viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7L8 5Z"/>
+    </svg>
+  `;
 
   info.append(heading, genre, open);
   card.append(thumbnail, info);
 
   return card;
-
-
 }
 
-function createGameCard(game) {
-  const title = escapeHTML(game.title);
-  const path = escapeHTML(game.path);
-  const thumb = game.thumb ? escapeHTML(game.thumb) : '';
-  const initials = escapeHTML([...game.title].slice(0, 2).join(''));
+// =====================================================
+// GAME SECTION
+// =====================================================
 
-  return `<a href="${path}" class="game-card" target="_blank" rel="noopener noreferrer" aria-label="${title}をプレイ">
-    <div class="game-thumbnail game-thumbnail-fallback" aria-hidden="true">
-      <span>${initials}</span>
-      ${thumb ? `<img src="${thumb}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-    </div>
-    <div class="game-info">
-      <h3 class="game-title">${title}</h3>
-      <span class="game-genre">${escapeHTML(getGenreLabel(game.genre))}</span>
-      <span class="card-open" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>
-      </span>
-    </div>
-  </a>`;
-}
+function createSection(title, sectionGames, className = '') {
+  if (!sectionGames || sectionGames.length === 0) {
+    return null;
+  }
 
-}
-function renderGames() {
-  const term = searchInput.value.trim().toLocaleLowerCase('ja');
-  const filtered = games.filter((game) => {
-    const genreMatch = activeGenre === 'all' || game.genre.toLowerCase() === activeGenre.toLowerCase();
-    const searchMatch = !term || `${game.title} ${getGenreLabel(game.genre)}`.toLocaleLowerCase('ja').includes(term);
-    return genreMatch && searchMatch;
+  const section = document.createElement('section');
+  section.className = `game-section ${className}`.trim();
+
+  const heading = document.createElement('h2');
+  heading.className = 'section-title';
+  heading.textContent = title;
+
+  const grid = document.createElement('div');
+  grid.className = 'games-grid';
+
+  sectionGames.forEach((game) => {
+    grid.appendChild(createGameCard(game));
   });
-  if (!filtered.length) {
-    container.innerHTML = '';
-    noResults.hidden = false;
+
+  section.append(heading, grid);
+
+  return section;
+}
+
+// =====================================================
+// RENDER GAMES
+// =====================================================
+
+function renderGames() {
+  if (!container || !searchInput) {
+    console.error('Play Off!: 必要なHTML要素が見つかりません。');
     return;
   }
-  noResults.hidden = true;
-  const sections = [];
-  if (activeGenre === 'all' && !term) {
-    const popular = filtered.filter((game) => sectionConfig.popularGamePaths.includes(game.path));
-    sections.push(createSection('人気ゲーム', popular, 'popular-section'));
+
+  const term = searchInput.value
+    .trim()
+    .toLocaleLowerCase('ja');
+
+  // ジャンルと検索ワードで絞り込み
+  const filtered = games.filter((game) => {
+    const genreMatch =
+      activeGenre === 'all' ||
+      game.genre.toLowerCase() === activeGenre.toLowerCase();
+
+    const searchText =
+      `${game.title} ${getGenreLabel(game.genre)}`
+        .toLocaleLowerCase('ja');
+
+    const searchMatch =
+      !term || searchText.includes(term);
+
+    return genreMatch && searchMatch;
+  });
+
+  // 検索結果がない場合
+  if (filtered.length === 0) {
+    container.replaceChildren();
+
+    if (noResults) {
+      noResults.hidden = false;
+    }
+
+    return;
   }
-  const genres = [...new Set(filtered.map((game) => game.genre))].sort((a, b) => {
-    const ai = genreOrder.indexOf(a.toLowerCase());
-    const bi = genreOrder.indexOf(b.toLowerCase());
+
+  if (noResults) {
+    noResults.hidden = true;
+  }
+
+  const sections = [];
+
+  // 人気ゲーム
+  if (activeGenre === 'all' && !term) {
+    const popular = filtered.filter((game) =>
+      sectionConfig.popularGamePaths.includes(game.path)
+    );
+
+    const popularSection = createSection(
+      '人気ゲーム',
+      popular,
+      'popular-section'
+    );
+
+    if (popularSection) {
+      sections.push(popularSection);
+    }
+  }
+
+  // ジャンル別セクション
+  // 大文字・小文字の違いを統一して重複を防止
+  const genres = [
+    ...new Set(
+      filtered.map((game) => game.genre.toLowerCase())
+    )
+  ].sort((a, b) => {
+    const ai = genreOrder.indexOf(a);
+    const bi = genreOrder.indexOf(b);
+
     return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
   });
-  genres.forEach((genre) => sections.push(createSection(getGenreLabel(genre), filtered.filter((game) => game.genre === genre))));
+
+  genres.forEach((genre) => {
+    const genreGames = filtered.filter(
+      (game) => game.genre.toLowerCase() === genre
+    );
+
+    const section = createSection(
+      getGenreLabel(genre),
+      genreGames
+    );
+
+    if (section) {
+      sections.push(section);
+    }
+  });
+
+  // 追加特集
   if (activeGenre === 'all' && !term) {
     const custom = new Map();
-    Object.entries(sectionConfig.additionalSections).forEach(([path, names]) => {
-      const game = filtered.find((entry) => entry.path === path);
-      if (!game || !Array.isArray(names)) return;
-      names.forEach((name) => {
-        if (!custom.has(name)) custom.set(name, []);
-        if (!custom.get(name).some((entry) => entry.path === game.path)) custom.get(name).push(game);
-      });
+
+    Object.entries(sectionConfig.additionalSections).forEach(
+      ([path, names]) => {
+        const game = filtered.find(
+          (entry) => entry.path === path
+        );
+
+        if (!game || !Array.isArray(names)) {
+          return;
+        }
+
+        names.forEach((name) => {
+          if (!custom.has(name)) {
+            custom.set(name, []);
+          }
+
+          const sectionGames = custom.get(name);
+
+          if (
+            !sectionGames.some(
+              (entry) => entry.path === game.path
+            )
+          ) {
+            sectionGames.push(game);
+          }
+        });
+      }
+    );
+
+    custom.forEach((sectionGames, name) => {
+      const section = createSection(name, sectionGames);
+
+      if (section) {
+        sections.push(section);
+      }
     });
-    custom.forEach((sectionGames, name) => sections.push(createSection(name, sectionGames)));
   }
-  container.innerHTML = sections.join('');
+
+  // DOMにまとめて反映
+  container.replaceChildren(...sections);
 }
 
-searchInput.addEventListener('input', renderGames);
-categoryButtons.forEach((button) => button.addEventListener('click', () => {
-  activeGenre = button.dataset.genre;
-  categoryButtons.forEach((item) => {
-    const selected = item === button;
-    item.classList.toggle('active', selected);
-    item.setAttribute('aria-pressed', String(selected));
+// =====================================================
+// SEARCH
+// =====================================================
+
+if (searchInput) {
+  searchInput.addEventListener('input', renderGames);
+}
+
+// =====================================================
+// CATEGORY BUTTONS
+// =====================================================
+
+categoryButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    activeGenre = button.dataset.genre || 'all';
+
+    categoryButtons.forEach((item) => {
+      const selected = item === button;
+
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+
+    renderGames();
   });
-  renderGames();
-}));
+});
+
+// =====================================================
+// SIDEBAR MENU
+// =====================================================
+
 const menuToggle = document.getElementById('menuToggle');
+
 if (menuToggle) {
   menuToggle.addEventListener('click', () => {
-    const collapsed = document.body.classList.toggle('sidebar-collapsed');
-    menuToggle.setAttribute('aria-expanded', String(!collapsed));
+    const collapsed =
+      document.body.classList.toggle('sidebar-collapsed');
+
+    menuToggle.setAttribute(
+      'aria-expanded',
+      String(!collapsed)
+    );
   });
 }
+
+// =====================================================
+// INITIALIZE
+// =====================================================
+
 renderGames();
