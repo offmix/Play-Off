@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="カテゴリを開閉" aria-expanded="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2Zm0-5h18v-2H3v2Zm0-7v2h18V6H3Z"/></svg>
     </button>
     <a class="brand" href="/" aria-label="Play Off! ホーム">
       <img src="image/favicon.svg" alt="" class="brand-icon">
@@ -20,7 +20,7 @@
     </a>
     <label class="search-wrap" for="searchInput">
       <input id="searchInput" type="search" placeholder="ゲームやカテゴリを検索" autocomplete="off" aria-label="ゲームやカテゴリを検索">
-      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5a4.5 4.5 0 0 1-4.5 4.5Z"/></svg>
     </label>
     <a class="header-link" href="https://forms.gle/kG2yhXak9CqULdQ39" target="_blank" rel="noopener noreferrer">ゲームをリクエスト</a>
   </header>
@@ -29,31 +29,31 @@
     <aside class="sidebar" id="sidebar" aria-label="ゲームカテゴリ">
       <div class="sidebar-heading">ゲームを探す</div>
       <nav class="category-buttons" aria-label="カテゴリ">
-        <button class="category-btn active" data-genre="all" type="button">
-          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>すべて</span>
+        <button class="category-btn active" data-genre="all" type="button" aria-pressed="true">
+          <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"/></svg><span>すべて</span>
         </button>
-        <button class="category-btn" data-genre="action" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg><span>アクション</span></button>
-        <button class="category-btn" data-genre="racing" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1h13l-3 4 3 4H5"/></svg><span>レーシング</span></button>
-        <button class="category-btn" data-genre="casual" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12a4 4 0 0 1 3.7 5.5l-.9 2.1a2 2 0 0 1-3.2.7L15 15H9l-2.6 3.3a2 2 0 0 1-3.2-.7l-.9-2.1A4 4 0 0 1 6 10Z"/><path d="M7 12v4m-2-2h4m8-1h.01M18 15h.01"/></svg><span>カジュアル</span></button>
-        <button class="category-btn" data-genre="iogame" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="m8 7 8-1M7 8l4 8m6-7-4 8"/></svg><span>ioゲーム</span></button>
-        <button class="category-btn" data-genre="horror" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v3a3 3 0 0 0 3 3h1v3h8v-3h1a3 3 0 0 0 3-3v-3a8 8 0 0 0-8-8Z"/><path d="M9 10h.01M15 10h.01M9 15h6"/></svg><span>ホラー</span></button>
-        <button class="category-btn" data-genre="sport" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4m-3 0v4m-4 4h8m-7-4h6"/></svg><span>スポーツ</span></button>
-        <button class="category-btn" data-genre="simulator" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-5 2v4"/></svg><span>シミュレーター</span></button>
-        <button class="category-btn" data-genre="puzzle" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/><path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"/></svg><span>パズル</span></button>
-        <button class="category-btn" data-genre="shooting" type="button"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>シューティング</span></button>
+        <button class="category-btn" data-genre="action" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-10 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>アクション</span></button>
+        <button class="category-btn" data-genre="racing" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99ZM6.5 16A1.5 1.5 0 1 1 6.5 13a1.5 1.5 0 0 1 0 3Zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM5 11l1.5-4h11L19 11H5Z"/></svg><span>レーシング</span></button>
+        <button class="category-btn" data-genre="casual" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h2l1.5-3h11L20 18h1c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2ZM7 14H5v-2H3v-2h2V8h2v2h2v2H7v2Zm8-1.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5Zm3-2c-.83 0-1.5-.67-1.5-1.5S17.17 7.5 18 7.5s1.5.67 1.5 1.5S18.83 10.5 18 10.5Z"/></svg><span>カジュアル</span></button>
+        <button class="category-btn" data-genre="iogame" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8.01 8.01 0 0 1-8 8Zm1-13h-2v6h6v-2h-4V7Z"/></svg><span>ioゲーム</span></button>
+        <button class="category-btn" data-genre="horror" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-4 15a2 2 0 1 1 2-2 2 2 0 0 1-2 2Zm8 0a2 2 0 1 1 2-2 2 2 0 0 1-2 2ZM12 7c2.21 0 4 1.79 4 4H8c0-2.21 1.79-4 4-4Z"/></svg><span>ホラー</span></button>
+        <button class="category-btn" data-genre="sport" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.64-3.32A8.03 8.03 0 0 1 18.93 8ZM12 4c.83 1.2 1.48 2.54 1.92 4H10.08A14.2 14.2 0 0 1 12 4ZM4.26 14a7.77 7.77 0 0 1 0-4h3.38a16.3 16.3 0 0 0 0 4H4.26Zm.81 2h2.95c.4 1.96.99 3.07 1.64 3.32A8.03 8.03 0 0 1 5.07 16Zm2.95-8H5.07a8.03 8.03 0 0 1 4.59-3.32A15.65 15.65 0 0 0 8.02 8ZM12 20a14.2 14.2 0 0 1-1.92-4h3.84A14.2 14.2 0 0 1 12 20Zm2.36-6h-4.72a14.2 14.2 0 0 1 0-4h4.72a14.2 14.2 0 0 1 0 4Zm.3 5.32A15.65 15.65 0 0 0 15.98 16h2.95a8.03 8.03 0 0 1-4.27 3.32ZM16.36 14a16.3 16.3 0 0 0 0-4h3.38a7.77 7.77 0 0 1 0 4h-3.38Z"/></svg><span>スポーツ</span></button>
+        <button class="category-btn" data-genre="simulator" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4V6h16v12ZM6 8h12v2H6V8Zm0 4h5v2H6v-2Zm7 0h5v2h-5v-2Zm-7 4h5v1H6v-1Zm7 0h5v1h-5v-1Z"/></svg><span>シミュレーター</span></button>
+        <button class="category-btn" data-genre="puzzle" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.5 2.5 0 0 1 0 5H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.5 2.5 0 0 1 5 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z"/></svg><span>パズル</span></button>
+        <button class="category-btn" data-genre="shooting" type="button" aria-pressed="false"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4Zm8.94 3A8.99 8.99 0 0 0 13 3.06V1h-2v2.06A8.99 8.99 0 0 0 3.06 11H1v2h2.06A8.99 8.99 0 0 0 11 20.94V23h2v-2.06A8.99 8.99 0 0 0 20.94 13H23v-2h-2.06ZM12 19a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z"/></svg><span>シューティング</span></button>
       </nav>
       <div class="sidebar-note">好きなゲームを見つけよう</div>
     </aside>
 
     <main class="content">
       <section class="welcome" aria-labelledby="welcome-title">
-        <p class="eyebrow">PLAY OFF! GAME PORTAL</p>
+        <p class="eyebrow">PLAY OFF!</p>
         <h1 id="welcome-title">遊びたいゲームを見つけよう</h1>
         <p>気になるゲームを選んで、ブラウザですぐにプレイ。</p>
       </section>
       <div id="allGamesContainer" aria-live="polite"></div>
       <section class="no-results" id="noResults" hidden>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="m24 24 16 16m0-16L24 40"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 5.3 8.1 6 6 0 0 0 6 20h13a5 5 0 0 0 .35-9.96ZM15 13l-4 4-2-2-1.41 1.41L11 19.83l5.41-5.42L15 13Z"/></svg>
         <h2>検索結果が見つかりません</h2>
         <p>別のキーワードで試してみてください。</p>
       </section>
