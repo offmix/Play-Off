@@ -78,7 +78,8 @@ const games = [
   { id: 52, title: 'Scrap Metal 3', genre: 'racing', path: 'Games/Scrap Metal 3.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVClV_BjxQ.png' },
   { id: 53, title: 'Crush Cars 3D', genre: 'racing', path: 'Games/Crush Cars 3D.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXCl5_BjxQ.png' },
   { id: 54, title: 'Slowroads', genre: 'racing', path: 'Games/slowroads.html', thumb: 'https://truffled.lol/png/games/slow.webp' },
-  { id: 55, title: 'Subway Surfers', genre: 'casual', path: 'Games/subway-surfers.html', thumb: 'https://truffled.lol/png/games/sub.webp' }
+  { id: 55, title: 'Subway Surfers', genre: 'casual', path: 'Games/subway-surfers.html', thumb: 'https://truffled.lol/png/games/sub.webp' },
+  { id: 56, title: 'Highway Racer', genre: 'racing', path: 'Games/Highway Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFp_BjxQ.png' }
 ];
 
 // =====================================================
