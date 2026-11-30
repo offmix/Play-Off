@@ -15,6 +15,7 @@ const sectionConfig = {
     'Games/Super Star Car.html'
   ],
   additionalSections: {
+    'Games/Block Blast.html':['パズル']
     // 'Games/Example.html': ['おすすめ', '特集']
   }
 };
