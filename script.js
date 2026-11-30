@@ -52,7 +52,8 @@ const games = [
 { id: 50, title: 'Super Hot', genre: 'Shooting', path: 'Games/Superhot.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAV5_BjxQ.png' },
 { id: 51, title: 'Scrap Metal 3', genre: 'racing', path: 'Games/Scrap Metal 3.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVClV_BjxQ.png' },
 { id: 52, title: 'Crush Cars 3D', genre: 'racing', path: 'Games/Crush Cars 3D.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXCl5_BjxQ.png' },
-{ id: 52, title: 'Slowroads', genre: 'racing', path: 'Games/slowroads.html', thumb: 'https://truffled.lol/png/games/slow.webp' }
+{ id: 52, title: 'Slowroads', genre: 'racing', path: 'Games/slowroads.html', thumb: 'https://truffled.lol/png/games/slow.webp' },
+{ id: 53, title: 'Subway Surfers', genre: 'casual', path: 'Games/subway-surfers.html', thumb: 'https://truffled.lol/png/games/sub.webp' }
 
 ];
 
