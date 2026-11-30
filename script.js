@@ -47,7 +47,7 @@ const games = [
   { id: 21, title: 'ちいかわパズル', genre: 'puzzle', path: 'Games/Chikawa.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbLUytF6Ea310R05pGmYL_icBYC5kdC2D7ehYNpkGSuA&s' },
   { id: 22, title: "Burnin' Rubber 5 XS", genre: 'racing', path: "Games/Burnin' Rubber 5 XS.html", thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLs9JpAgQXiieoPlVjNehQoQwgEgnRnSOjuc4VQvIa3g&s=10' },
   { id: 23, title: 'Agar.io', genre: 'iogame', path: 'Games/Agar.io.html', thumb: 'https://agaronline.io//data/image/game/f6bd63ca150f0bf49c9dd61bae254c33_fgraphic.png' },
-  { id: 24, title: 'MR Racer', genre: 'racing', path: 'Games/Mr.Racer.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4U0F2XZZ9V6jMI2h4f0Y2Y7aWm2J6q5fF&s' },
+  { id: 24, title: 'MR Racer', genre: 'racing', path: 'Games/Mr.Racer.html', thumb: 'https://imgs.crazygames.com/mr-racer---car-racing_16x9/20250829075007/mr-racer---car-racing_16x9-cover?metadata=none&quality=60&height=5894' },
   { id: 25, title: 'Runner Template', genre: 'casual', path: 'Games/Runner Template.html', thumb: 'https://www.freegames.com/cdn-cgi/image/quality=78,format=auto/thumb/300x300/Driver-Run-3d.jpg' },
   { id: 26, title: 'Granny', genre: 'horror', path: 'Games/Granny.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREm4MwNESkNigVrnPn-ocRdt5NlI2b6VQiY-8JXrMN1A&s' },
   { id: 27, title: 'State.io', genre: 'iogame', path: 'Games/State.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4BVOE3RksR0e4Lsi4YqLF2K2bNmqUnt9hZx_OUQtlutQIvjAWbBd1gqc&s=10' },
