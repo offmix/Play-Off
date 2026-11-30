@@ -80,7 +80,8 @@ const games = [
   { id: 54, title: 'Slowroads', genre: 'racing', path: 'Games/slowroads.html', thumb: 'https://truffled.lol/png/games/slow.webp' },
   { id: 55, title: 'Subway Surfers', genre: 'casual', path: 'Games/subway-surfers.html', thumb: 'https://truffled.lol/png/games/sub.webp' },
   { id: 56, title: 'Highway Racer', genre: 'racing', path: 'Games/Highway Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFp_BjxQ.png' },
-  { id: 57, title: 'Highway Racer2', genre: 'racing', path: 'Games/Highway Racer 2.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RdAEMhGDU.png' }
+  { id: 57, title: 'Highway Racer2', genre: 'racing', path: 'Games/Highway Racer 2.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RdAEMhGDU.png' },
+  { id: 56, title: 'Highway Racer 2 REMASTERED', genre: 'racing', path: 'Games/Highway Racer 2 REMASTERED.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFV_BjxQ.png' }
   
 ];
 
