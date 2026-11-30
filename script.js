@@ -41,7 +41,8 @@ const games = [
   { id: 39, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBVR_BjxQ.png' },
 　{ id: 40, title: 'AquaPark.io', genre: 'iogame', path: 'Games/Aquapark.io', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQBlV_BjxQ.png' },
     { id: 41, title: 'FIFA 10', genre: 'sport', path: 'Games/FIFA 10.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClt_BjxQ.png' },
-{ id: 42, title: 'FIFA 11', genre: 'sport', path: 'Games/FIFA 11.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClh_BjxQ.png' }
+{ id: 42, title: 'FIFA 11', genre: 'sport', path: 'Games/FIFA 11.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClh_BjxQ.png' },
+{ id: 43, title: 'Granny2', genre: 'horror', path: 'Games/Granny 2.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVAFh_BjxQ.png' }
 
 ];
 
