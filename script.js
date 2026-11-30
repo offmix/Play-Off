@@ -28,15 +28,16 @@ const games = [
   { id: 27, title: 'Super Liquid Soccer', genre: 'sport', path: 'Games/Super Liquid Soccer.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNYCLhBv8bowjDwLdcqOZM9urPZIy1ZjzxEzNaPOZvyg&s=10' },
   { id: 28, title: 'Parking Fury', genre: 'simulator', path: 'Games/Parking Fury.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh59TjyRGbd0b7XSUeDVTE6IGpMllQn_VVK5rkFT0Y-w&s' },
   { id: 29, title: 'TimeShooter 2', genre: 'Shooting', path: 'Games/TimeShooter 2.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyL30bra8s6xhPNxHPwWhBYDoDkd7ZFMaV1jH18IUqIA&s=10' },
-  { id: 30, title: 'Hole.io', genre: 'iogame', path: 'Games/Hole.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGCS_7Hoewind2my5HJd8DaPXtU1XlofdNzab-kngYMw&s=10' },
-  { id: 31, title: 'CrazyCars', genre: 'racing', path: 'Games/CrazyCars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXAVx_BjxQ.png' },
-  { id: 32, title: "Papa's Sushiria", genre: 'simulator', path: "Games/Papa's Sushiria.html", thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSX0C7Ua1fyQ0_lfxvj2OByX8rMVtiPpxfKoiPLUPljA&s=10' },
-  { id: 33, title: 'StickMan Hook', genre: 'casual', path: 'Games/StickMan Hook.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjAUNqN9OmKR5zszw3837jCF7jPUgcz2lPEPLdfuR-Rg&s=10' },
-  { id: 34, title: 'Count Control', genre: 'casual', path: 'Games/count-control/index.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9dFS2tkxmyYo-Y-G39ebFP9YsXH3j3hN5cJZR8D6poA&s' },
-  { id: 35, title: 'Level Devil', genre: 'casual', path: 'Games/LevelDevil.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTArhNxJlGnHOJe0rdJ6H3eK34DP7ZFboC5IdBtbCnB9A&s=10' },
-  { id: 36, title: 'Rally Point', genre: 'racing', path: 'Games/RallyPoint.html', thumb: 'https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=94,height=94,fit=cover,f=auto/5fff9b2f-5721-42d2-8df8-bee022e77f15/rally-point-5-logo.png' },
-  { id: 37, title: 'Smash Karts', genre: 'racing', path: 'Games/Smash Karts.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBV1_BjxQ.png' },
-  { id: 38, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBVR_BjxQ.png' }
+  { id: 30, title: 'TimeShooter 1', genre: 'Shooting', path: 'Games/Time Shooter 1.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVC1R_BjxQ.png' },
+  { id: 31, title: 'Hole.io', genre: 'iogame', path: 'Games/Hole.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGCS_7Hoewind2my5HJd8DaPXtU1XlofdNzab-kngYMw&s=10' },
+  { id: 32, title: 'CrazyCars', genre: 'racing', path: 'Games/CrazyCars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXAVx_BjxQ.png' },
+  { id: 33, title: "Papa's Sushiria", genre: 'simulator', path: "Games/Papa's Sushiria.html", thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSX0C7Ua1fyQ0_lfxvj2OByX8rMVtiPpxfKoiPLUPljA&s=10' },
+  { id: 34, title: 'StickMan Hook', genre: 'casual', path: 'Games/StickMan Hook.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjAUNqN9OmKR5zszw3837jCF7jPUgcz2lPEPLdfuR-Rg&s=10' },
+  { id: 35, title: 'Count Control', genre: 'casual', path: 'Games/count-control/index.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9dFS2tkxmyYo-Y-G39ebFP9YsXH3j3hN5cJZR8D6poA&s' },
+  { id: 36, title: 'Level Devil', genre: 'casual', path: 'Games/LevelDevil.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTArhNxJlGnHOJe0rdJ6H3eK34DP7ZFboC5IdBtbCnB9A&s=10' },
+  { id: 37, title: 'Rally Point', genre: 'racing', path: 'Games/RallyPoint.html', thumb: 'https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=94,height=94,fit=cover,f=auto/5fff9b2f-5721-42d2-8df8-bee022e77f15/rally-point-5-logo.png' },
+  { id: 38, title: 'Smash Karts', genre: 'racing', path: 'Games/Smash Karts.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBV1_BjxQ.png' },
+  { id: 39, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBVR_BjxQ.png' }
 
 ];
 
