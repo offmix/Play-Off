@@ -4,8 +4,9 @@
 // =====================================================
 
 // ゲーム一覧はこのファイル内で管理します。
-// 人気ゲームは popularGamePaths にパスを追加して手動で選ぶゾ
-// ゲームを複数の特集に表示する場合は additionalSections にパスとセクション名を追加します。
+// 人気ゲームは popularGamePaths にパスを追加して手動で選ぶ
+// ゲームを複数の特集に表示する場合は additionalSections に追加
+// genre は文字列・配列のどちらでも指定可能
 
 const sectionConfig = {
   popularGamePaths: [
@@ -14,6 +15,7 @@ const sectionConfig = {
     'Games/subway-surfers.html',
     'Games/Super Star Car.html'
   ],
+
   additionalSections: {
     // 'Games/Example.html': ['おすすめ', '特集']
   }
@@ -34,7 +36,7 @@ const games = [
   { id: 8, title: 'Slope 2 Player', genre: 'action', path: 'Games/Slope 2 Player.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCIyOlCeQ_dhbh7Q0gL2jZJ0tkhFSc0aOJhO4EowcZHw&s' },
   { id: 9, title: 'Slope 3', genre: 'action', path: 'Games/Slope3.html', thumb: 'https://slopegame.net/data/image/game/slope-3.jpg' },
   { id: 10, title: 'Survivor.io', genre: 'iogame', path: 'Games/Survivor.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvuruXdzy2W6gxRCsvJUmSOnqOC--IASAyZFsRmnakQA&s=10' },
-  { id: 11, title: 'GTA Vice City', genre: 'action', path: 'Games/GTA Vice City.html', thumb: 'https://m.media-amazon.com/images/I/81ZbKIAivOL._AC_UF1000,1000_QL80_.jpg' },
+  { id: 11, title: 'GTA Vice City', genre: ['action', 'puzzle'], path: 'Games/GTA Vice City.html', thumb: 'https://m.media-amazon.com/images/I/81ZbKIAivOL._AC_UF1000,1000_QL80_.jpg' },
   { id: 12, title: 'GTA Ⅲ', genre: 'action', path: 'Games/Grand Theft Auto 3.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RcB1x_BjxQ.png' },
   { id: 13, title: 'Paper.io', genre: 'iogame', path: 'Games/Paperio.html', thumb: 'https://paperio3d.org//data/image/game/paper-io-favicon.jpg' },
   { id: 14, title: 'Cookie Clicker', genre: 'casual', path: 'Games/CookieClicker.html', thumb: 'https://g.hebi.gg/cookie-clicker/cookie-clicker.jpg' },
@@ -84,7 +86,6 @@ const games = [
   { id: 56, title: 'Highway Racer 2 REMASTERED', genre: 'racing', path: 'Games/Highway Racer 2 REMASTERED.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFV_BjxQ.png' },
   { id: 57, title: 'JustFall.lol', genre: 'casual', path: 'Games/JustFall.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBFh_BjxQ.png' },
   { id: 58, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' }
-  
 ];
 
 // =====================================================
@@ -129,6 +130,19 @@ let activeGenre = 'all';
 // =====================================================
 // UTILITY
 // =====================================================
+
+// genre が文字列でも配列でも処理できるようにする
+function getGameGenres(game) {
+  const genres = Array.isArray(game.genre)
+    ? game.genre
+    : [game.genre];
+
+  return [...new Set(
+    genres
+      .map(genre => String(genre || '').toLowerCase().trim())
+      .filter(Boolean)
+  )];
+}
 
 function getGenreLabel(genre) {
   const normalized = String(genre || '').toLowerCase();
@@ -183,9 +197,12 @@ function createGameCard(game) {
   heading.className = 'game-title';
   heading.textContent = game.title;
 
+  // 複数ジャンルを表示
   const genre = document.createElement('span');
   genre.className = 'game-genre';
-  genre.textContent = getGenreLabel(game.genre);
+  genre.textContent = getGameGenres(game)
+    .map(getGenreLabel)
+    .join(' / ') || 'その他';
 
   const open = document.createElement('span');
   open.className = 'card-open';
@@ -247,13 +264,19 @@ function renderGames() {
 
   // ジャンルと検索ワードで絞り込み
   const filtered = games.filter((game) => {
+    const gameGenres = getGameGenres(game);
+
+    // 複数ジャンルに対応
     const genreMatch =
       activeGenre === 'all' ||
-      game.genre.toLowerCase() === activeGenre.toLowerCase();
+      gameGenres.includes(activeGenre.toLowerCase());
 
-    const searchText =
-      `${game.title} ${getGenreLabel(game.genre)}`
-        .toLocaleLowerCase('ja');
+    // タイトル・ジャンル名・ジャンルIDで検索
+    const searchText = [
+      game.title,
+      ...gameGenres.map(getGenreLabel),
+      ...gameGenres
+    ].join(' ').toLocaleLowerCase('ja');
 
     const searchMatch =
       !term || searchText.includes(term);
@@ -278,7 +301,10 @@ function renderGames() {
 
   const sections = [];
 
+  // ===================================================
   // 人気ゲーム
+  // ===================================================
+
   if (activeGenre === 'all' && !term) {
     const popular = filtered.filter((game) =>
       sectionConfig.popularGamePaths.includes(game.path)
@@ -295,11 +321,15 @@ function renderGames() {
     }
   }
 
+  // ===================================================
   // ジャンル別セクション
-  // 大文字・小文字の違いを統一して重複を防止
+  // ===================================================
+
+  // 全ゲームのジャンルを取得
+  // 複数ジャンルも自動的に展開する
   const genres = [
     ...new Set(
-      filtered.map((game) => game.genre.toLowerCase())
+      filtered.flatMap(game => getGameGenres(game))
     )
   ].sort((a, b) => {
     const ai = genreOrder.indexOf(a);
@@ -308,9 +338,10 @@ function renderGames() {
     return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
   });
 
+  // ジャンルごとにゲームを表示
   genres.forEach((genre) => {
     const genreGames = filtered.filter(
-      (game) => game.genre.toLowerCase() === genre
+      game => getGameGenres(game).includes(genre)
     );
 
     const section = createSection(
@@ -323,14 +354,17 @@ function renderGames() {
     }
   });
 
+  // ===================================================
   // 追加特集
+  // ===================================================
+
   if (activeGenre === 'all' && !term) {
     const custom = new Map();
 
     Object.entries(sectionConfig.additionalSections).forEach(
       ([path, names]) => {
         const game = filtered.find(
-          (entry) => entry.path === path
+          entry => entry.path === path
         );
 
         if (!game || !Array.isArray(names)) {
@@ -344,9 +378,10 @@ function renderGames() {
 
           const sectionGames = custom.get(name);
 
+          // 同じゲームが同じ特集に重複しないようにする
           if (
             !sectionGames.some(
-              (entry) => entry.path === game.path
+              entry => entry.path === game.path
             )
           ) {
             sectionGames.push(game);
