@@ -44,7 +44,7 @@ const games = [
   { id: 18, title: 'R.E.P.O', genre: 'action', path: 'Games/REPO.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDRgAxCe4WV_w3YhvKJxUmZn7hV_8yHmGulR1MXsoNqQ&s=10' },
   { id: 19, title: 'Snow.io', genre: 'iogame', path: 'Games/Snow.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtBX44GQvtdN4XRC-WirHMgiexZD_Zb-Hjh9iESyvGTw&s=10' },
   { id: 20, title: 'Snowride', genre: 'casual', path: 'Games/Snowride.html', thumb: 'https://imgs.crazygames.com/snow-rider-3d_16x9/20260120063434/snow-rider-3d_16x9-cover?metadata=none&quality=60&height=6212' },
-  { id: 21, title: 'ちいかわパズル', genre: 'puzzle', path: 'Games/Chikawa.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbLUytF6Ea310R05pGmYL_icBYC5kdC2D7ehYNpkGSuA&s' },
+  { id: 21, title: 'ちいかわパズル', genre: 'puzzle', path: 'Games/Chikawa.html', thumb: 'https://chiikawapuzzlegame.app/images/games/chiikawa-puzzle.png' },
   { id: 22, title: "Burnin' Rubber 5 XS", genre: 'racing', path: "Games/Burnin' Rubber 5 XS.html", thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLs9JpAgQXiieoPlVjNehQoQwgEgnRnSOjuc4VQvIa3g&s=10' },
   { id: 23, title: 'Agar.io', genre: 'iogame', path: 'Games/Agar.io.html', thumb: 'https://agaronline.io//data/image/game/f6bd63ca150f0bf49c9dd61bae254c33_fgraphic.png' },
   { id: 24, title: 'MR Racer', genre: 'racing', path: 'Games/Mr.Racer.html', thumb: 'https://imgs.crazygames.com/mr-racer---car-racing_16x9/20250829075007/mr-racer---car-racing_16x9-cover?metadata=none&quality=60&height=5894' },
