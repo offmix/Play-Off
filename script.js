@@ -46,7 +46,8 @@ const games = [
 { id: 44, title: 'Speed Stars', genre: 'sport', path: 'Games/Speed Stars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWBFt_BjxQ.png' },
 { id: 45, title: 'Fortzone Battle Royale', genre: 'Shooting', path: 'Games/Fortzone Battle Royale.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVAF1_BjxQ.png' },
 { id: 46, title: 'Rocket Goal.io', genre: 'iogame', path: 'Games/Rocket Goal.io.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RcAl1_BjxQ.png' },
-{ id: 47, title: '1v1.lol', genre: 'Shooting', path: 'Games/1v1.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRCkMhGDU.png' }
+{ id: 47, title: '1v1.lol', genre: 'Shooting', path: 'Games/1v1.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRCkMhGDU.png' },
+{ id: 48, title: 'A Small World Cup', genre: 'sport', path: 'Games/A Small World Cup.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQAVh_BjxQ.png' }
 
 ];
 
