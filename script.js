@@ -15,7 +15,7 @@ const games = [
   { id: 13, title: 'Cookie Clicker', genre: 'casual', path: 'Games/CookieClicker.html', thumb: 'https://g.hebi.gg/cookie-clicker/cookie-clicker.jpg' },
   { id: 14, title: 'UnderTale', genre: 'casual', path: 'Games/Undertale.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg50zBrs6KuLnjGh0HoUCeBRySQtb_XBbUy_a0glzDV6mE6_sVVGSbSr3N&s=10' },
   { id: 15, title: 'Slither.io', genre: 'iogame', path: 'Games/Slither.io.html', thumb: 'https://imgs.crazygames.com/games/slitherio/cover-1587331280441.png?format=auto&quality=100&metadata=none&width=1200' },
-  { id: 16, title: 'Block Blast', genre: 'casual', path: 'Games/Block Blast.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgIb7d5_g-i_ouK7U45WmMLRUCIUgEAR_5mfnxCBHvTg&s=10' },
+  { id: 16, title: 'Block Blast', genre: 'casual', path: 'Games/Block Blast.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSHB0_EQ.png' },
   { id: 17, title: 'R.E.P.O', genre: 'action', path: 'Games/REPO.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDRgAxCe4WV_w3YhvKJxUmZn7hV_8yHmGulR1MXsoNqQ&s=10' },
   { id: 18, title: 'Snow.io', genre: 'iogame', path: 'Games/Snow.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtBX44GQvtdN4XRC-WirHMgiexZD_Zb-Hjh9iESyvGTw&s=10' },
   { id: 19, title: 'Snowride', genre: 'casual', path: 'Games/Snowride.html', thumb: 'https://imgs.crazygames.com/snow-rider-3d_16x9/20260120063434/snow-rider-3d_16x9-cover?metadata=none&quality=60&height=6212' },
