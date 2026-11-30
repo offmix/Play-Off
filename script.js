@@ -1,12 +1,7 @@
 
 // =====================================================
-// Play Off! - Game List
+// Play Off! - Game System
 // =====================================================
-
-// ゲーム一覧はこのファイル内で管理します。
-// 人気ゲームは popularGamePaths にパスを追加して手動で選ぶ
-// ゲームを複数の特集に表示する場合は additionalSections に追加
-// genre は文字列・配列のどちらでも指定可能
 
 const sectionConfig = {
   popularGamePaths: [
@@ -65,7 +60,7 @@ const games = [
   { id: 37, title: 'Level Devil', genre: 'casual', path: 'Games/LevelDevil.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTArhNxJlGnHOJe0rdJ6H3eK34DP7ZFboC5IdBtbCnB9A&s=10' },
   { id: 38, title: 'Rally Point', genre: 'racing', path: 'Games/RallyPoint.html', thumb: 'https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=94,height=94,fit=cover,f=auto/5fff9b2f-5721-42d2-8df8-bee022e77f15/rally-point-5-logo.png' },
   { id: 39, title: 'Smash Karts', genre: 'racing', path: 'Games/Smash Karts.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBV1_BjxQ.png' },
-  { id: 40, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBVR_BjxQ.png' },
+  { id: 40, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://imgs.crazygames.com/super-star-car_16x9/20260318150415/super-star-car_16x9-cover?metadata=none&quality=60&height=5751' },
   { id: 41, title: 'AquaPark.io', genre: 'iogame', path: 'Games/Aquapark.io.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQBlV_BjxQ.png' },
   { id: 42, title: 'FIFA 10', genre: 'sport', path: 'Games/FIFA 10.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClt_BjxQ.png' },
   { id: 43, title: 'FIFA 11', genre: 'sport', path: 'Games/FIFA 11.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClh_BjxQ.png' },
@@ -83,9 +78,9 @@ const games = [
   { id: 55, title: 'Subway Surfers', genre: 'casual', path: 'Games/subway-surfers.html', thumb: 'https://truffled.lol/png/games/sub.webp' },
   { id: 56, title: 'Highway Racer', genre: 'racing', path: 'Games/Highway Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFp_BjxQ.png' },
   { id: 57, title: 'Highway Racer2', genre: 'racing', path: 'Games/Highway Racer 2.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RdAEMhGDU.png' },
-  { id: 56, title: 'Highway Racer 2 REMASTERED', genre: 'racing', path: 'Games/Highway Racer 2 REMASTERED.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFV_BjxQ.png' },
-  { id: 57, title: 'JustFall.lol', genre: 'casual', path: 'Games/JustFall.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBFh_BjxQ.png' },
-  { id: 58, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' }
+  { id: 58, title: 'Highway Racer 2 REMASTERED', genre: 'racing', path: 'Games/Highway Racer 2 REMASTERED.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFV_BjxQ.png' },
+  { id: 59, title: 'JustFall.lol', genre: 'casual', path: 'Games/JustFall.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBFh_BjxQ.png' },
+  { id: 60, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' }
 ];
 
 // =====================================================
@@ -126,12 +121,14 @@ const noResults = document.getElementById('noResults');
 const categoryButtons = [...document.querySelectorAll('.category-btn')];
 
 let activeGenre = 'all';
+let currentGame = null;
+let playerScreen = null;
+let gameFrame = null;
 
 // =====================================================
 // UTILITY
 // =====================================================
 
-// genre が文字列でも配列でも処理できるようにする
 function getGameGenres(game) {
   const genres = Array.isArray(game.genre)
     ? game.genre
@@ -149,6 +146,721 @@ function getGenreLabel(genre) {
   return genreLabels[normalized] || 'その他';
 }
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
+}
+
+// =====================================================
+// PLAYER CSS
+// =====================================================
+
+function injectPlayerStyles() {
+  if (document.getElementById('playoff-player-styles')) return;
+
+  const style = document.createElement('style');
+  style.id = 'playoff-player-styles';
+
+  style.textContent = `
+    .po-player {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      background: #101116;
+      color: #f5f5f7;
+      font-family: Arial, sans-serif;
+      overflow: auto;
+    }
+
+    .po-player * {
+      box-sizing: border-box;
+    }
+
+    .po-topbar {
+      height: 64px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 22px;
+      background: #191a21;
+      border-bottom: 1px solid #292a32;
+    }
+
+    .po-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -.7px;
+      white-space: nowrap;
+    }
+
+    .po-brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #7657ef;
+      color: white;
+      font-size: 19px;
+    }
+
+    .po-top-title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 14px;
+      color: #aeb0bd;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .po-back {
+      border: 0;
+      background: #292a34;
+      color: white;
+      border-radius: 9px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .po-back:hover,
+    .po-tool:hover {
+      background: #3a3b48;
+    }
+
+    .po-player-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 330px;
+    }
+
+    .po-rail {
+      background: #15161d;
+      border-right: 1px solid #292a32;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 9px;
+      padding: 17px 0;
+    }
+
+    .po-rail-item {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #8b79ff;
+      background: transparent;
+      font-size: 20px;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .po-rail-item:hover {
+      background: #292637;
+    }
+
+    .po-main {
+      min-width: 0;
+      padding: 15px;
+      overflow: auto;
+    }
+
+    .po-game-wrap {
+      width: 100%;
+      height: min(62vh, 650px);
+      min-height: 300px;
+      position: relative;
+      background: #050505;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .po-game-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #050505;
+    }
+
+    .po-game-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      background: #090a0e;
+      color: #aaa;
+      font-size: 14px;
+      pointer-events: none;
+      transition: opacity .25s;
+    }
+
+    .po-game-loading.hidden {
+      opacity: 0;
+    }
+
+    .po-game-info {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      margin-top: 7px;
+      background: #1a1b22;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .po-game-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: #30313a;
+    }
+
+    .po-game-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .po-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .po-tool {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #292a33;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .po-tool-full {
+      background: #7557ec;
+    }
+
+    .po-tool-full:hover {
+      background: #886eff;
+    }
+
+    .po-recommend {
+      background: #17181f;
+      border-left: 1px solid #292a32;
+      padding: 20px 15px;
+      overflow-y: auto;
+    }
+
+    .po-recommend-title {
+      margin: 0 0 15px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .po-recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .po-recommend-card {
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      border: 1px solid #30313a;
+      border-radius: 10px;
+      background: #22232c;
+      color: white;
+      cursor: pointer;
+    }
+
+    .po-recommend-card:hover {
+      border-color: #8a72ff;
+      transform: translateY(-2px);
+    }
+
+    .po-recommend-card img,
+    .po-recommend-placeholder {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #30313a;
+    }
+
+    .po-recommend-placeholder {
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: #aaa;
+    }
+
+    .po-recommend-name {
+      display: block;
+      padding: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .po-no-recommend {
+      color: #8d8f9b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 950px) {
+      .po-player-body {
+        grid-template-columns: 52px minmax(0, 1fr);
+      }
+
+      .po-recommend {
+        grid-column: 2;
+        border-left: 0;
+        border-top: 1px solid #292a32;
+      }
+
+      .po-recommend-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .po-game-wrap {
+        height: 58vh;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .po-topbar {
+        height: 55px;
+        min-height: 55px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .po-brand {
+        font-size: 16px;
+      }
+
+      .po-brand-mark {
+        width: 29px;
+        height: 29px;
+      }
+
+      .po-top-title {
+        display: none;
+      }
+
+      .po-back {
+        margin-left: auto;
+        padding: 9px 11px;
+      }
+
+      .po-player-body {
+        grid-template-columns: 42px minmax(0, 1fr);
+      }
+
+      .po-rail {
+        gap: 7px;
+        padding-top: 12px;
+      }
+
+      .po-rail-item {
+        width: 34px;
+        height: 34px;
+      }
+
+      .po-main {
+        padding: 7px;
+      }
+
+      .po-game-wrap {
+        height: 48vh;
+        min-height: 230px;
+      }
+
+      .po-game-info {
+        flex-wrap: wrap;
+      }
+
+      .po-game-name {
+        font-size: 14px;
+      }
+
+      .po-tools {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .po-recommend {
+        padding: 14px 9px;
+      }
+
+      .po-recommend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .po-player:fullscreen {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+    }
+
+    .po-game-wrap:fullscreen {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      border-radius: 0;
+    }
+
+    .po-game-wrap:fullscreen .po-game-frame {
+      width: 100%;
+      height: 100%;
+    }
+  `;
+
+  document.head.appendChild(style);
+}
+
+// =====================================================
+// PLAYER SCREEN
+// =====================================================
+
+function openGame(game) {
+  if (!game || !game.path) return;
+
+  currentGame = game;
+
+  injectPlayerStyles();
+
+  if (playerScreen) {
+    playerScreen.remove();
+  }
+
+  const screen = document.createElement('div');
+  screen.className = 'po-player';
+  screen.id = 'playoffPlayer';
+
+  const genres = getGameGenres(game)
+    .map(getGenreLabel)
+    .join(' / ');
+
+  screen.innerHTML = `
+    <header class="po-topbar">
+      <div class="po-brand">
+        <span class="po-brand-mark">P</span>
+        <span>Play Off!</span>
+      </div>
+
+      <div class="po-top-title">
+        ${escapeHTML(game.title)}
+      </div>
+
+      <button class="po-back" type="button" data-action="back">
+        ← ゲーム一覧へ
+      </button>
+    </header>
+
+    <div class="po-player-body">
+
+      <nav class="po-rail">
+        <button class="po-rail-item" type="button" title="ホーム" data-action="back">⌂</button>
+        <button class="po-rail-item" type="button" title="アクション" data-genre="action">◈</button>
+        <button class="po-rail-item" type="button" title="レーシング" data-genre="racing">⌁</button>
+        <button class="po-rail-item" type="button" title="カジュアル" data-genre="casual">✦</button>
+        <button class="po-rail-item" type="button" title="ioゲーム" data-genre="iogame">◎</button>
+        <button class="po-rail-item" type="button" title="スポーツ" data-genre="sport">⚽</button>
+      </nav>
+
+      <main class="po-main">
+
+        <div class="po-game-wrap" id="poGameWrap">
+          <div class="po-game-loading" id="poGameLoading">
+            ゲームを読み込み中...
+          </div>
+
+          <iframe
+            class="po-game-frame"
+            id="poGameFrame"
+            src="${escapeHTML(game.path)}"
+            title="${escapeHTML(game.title)}"
+            allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; pointer-lock"
+            allowfullscreen
+            loading="eager"
+          ></iframe>
+        </div>
+
+        <div class="po-game-info">
+          ${
+            game.thumb
+              ? `<img class="po-game-icon" src="${escapeHTML(game.thumb)}" alt="" onerror="this.style.display='none'">`
+              : ''
+          }
+
+          <div class="po-game-name">
+            ${escapeHTML(game.title)}
+          </div>
+
+          <div class="po-tools">
+            <button class="po-tool" type="button" title="再読み込み" data-action="reload">
+              ↻
+            </button>
+
+            <button class="po-tool" type="button" title="新しいタブで開く" data-action="newtab">
+              ↗
+            </button>
+
+            <button class="po-tool po-tool-full" type="button" title="全画面表示" data-action="fullscreen">
+              ⛶
+            </button>
+          </div>
+        </div>
+
+      </main>
+
+      <aside class="po-recommend">
+        <h2 class="po-recommend-title">次に遊ぶ</h2>
+        <div class="po-recommend-grid" id="poRecommendGrid"></div>
+      </aside>
+
+    </div>
+  `;
+
+  document.body.appendChild(screen);
+  playerScreen = screen;
+
+  gameFrame = screen.querySelector('#poGameFrame');
+
+  const loading = screen.querySelector('#poGameLoading');
+
+  gameFrame.addEventListener('load', () => {
+    loading.classList.add('hidden');
+  });
+
+  renderRecommendations(game);
+
+  // ボタン操作
+  screen.addEventListener('click', (event) => {
+    const actionButton = event.target.closest('[data-action]');
+    const genreButton = event.target.closest('[data-genre]');
+    const recommendation = event.target.closest('[data-game-path]');
+
+    if (actionButton) {
+      const action = actionButton.dataset.action;
+
+      if (action === 'back') {
+        closeGame();
+      }
+
+      if (action === 'reload') {
+        reloadGame();
+      }
+
+      if (action === 'newtab') {
+        window.open(game.path, '_blank', 'noopener,noreferrer');
+      }
+
+      if (action === 'fullscreen') {
+        toggleGameFullscreen();
+      }
+    }
+
+    if (genreButton) {
+      const genre = genreButton.dataset.genre;
+      closeGame();
+
+      activeGenre = genre;
+
+      categoryButtons.forEach(button => {
+        const selected = button.dataset.genre === genre;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+
+      renderGames();
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    if (recommendation) {
+      const nextGame = games.find(
+        item => item.path === recommendation.dataset.gamePath
+      );
+
+      if (nextGame) {
+        openGame(nextGame);
+      }
+    }
+  });
+
+  document.body.style.overflow = 'hidden';
+}
+
+// =====================================================
+// RECOMMENDATIONS
+// =====================================================
+
+function renderRecommendations(selectedGame) {
+  const grid = document.getElementById('poRecommendGrid');
+  if (!grid) return;
+
+  const selectedGenres = getGameGenres(selectedGame);
+
+  // 同じジャンルのゲームを優先しておすすめ
+  const sameGenre = games.filter(game =>
+    game.path !== selectedGame.path &&
+    getGameGenres(game).some(genre => selectedGenres.includes(genre))
+  );
+
+  const otherGames = games.filter(game =>
+    game.path !== selectedGame.path &&
+    !sameGenre.some(item => item.path === game.path)
+  );
+
+  const recommendations = [...sameGenre, ...otherGames].slice(0, 8);
+
+  grid.replaceChildren();
+
+  recommendations.forEach(game => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'po-recommend-card';
+    card.dataset.gamePath = game.path;
+
+    if (game.thumb) {
+      const img = document.createElement('img');
+      img.src = game.thumb;
+      img.alt = '';
+      img.loading = 'lazy';
+
+      img.onerror = () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'po-recommend-placeholder';
+        fallback.textContent = [...game.title].slice(0, 2).join('');
+        img.replaceWith(fallback);
+      };
+
+      card.appendChild(img);
+    } else {
+      const fallback = document.createElement('div');
+      fallback.className = 'po-recommend-placeholder';
+      fallback.textContent = [...game.title].slice(0, 2).join('');
+      card.appendChild(fallback);
+    }
+
+    const name = document.createElement('span');
+    name.className = 'po-recommend-name';
+    name.textContent = game.title;
+
+    card.appendChild(name);
+    grid.appendChild(card);
+  });
+}
+
+// =====================================================
+// CLOSE PLAYER
+// =====================================================
+
+function closeGame() {
+  if (!playerScreen) return;
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+
+  playerScreen.remove();
+
+  playerScreen = null;
+  gameFrame = null;
+  currentGame = null;
+
+  document.body.style.overflow = '';
+
+  renderGames();
+}
+
+// =====================================================
+// RELOAD GAME
+// =====================================================
+
+function reloadGame() {
+  if (!gameFrame || !currentGame) return;
+
+  const loading = document.getElementById('poGameLoading');
+
+  if (loading) {
+    loading.classList.remove('hidden');
+  }
+
+  gameFrame.src = currentGame.path;
+}
+
+// =====================================================
+// FULLSCREEN
+// =====================================================
+
+function toggleGameFullscreen() {
+  const gameWrap = document.getElementById('poGameWrap');
+
+  if (!gameWrap) return;
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(error => {
+      console.warn('全画面表示を終了できませんでした:', error);
+    });
+
+    return;
+  }
+
+  const target = gameWrap;
+
+  if (target.requestFullscreen) {
+    target.requestFullscreen().catch(error => {
+      console.warn('全画面表示に対応していません:', error);
+    });
+  } else if (gameFrame && gameFrame.requestFullscreen) {
+    gameFrame.requestFullscreen().catch(error => {
+      console.warn('全画面表示に対応していません:', error);
+    });
+  }
+}
+
 // =====================================================
 // GAME CARD
 // =====================================================
@@ -158,21 +870,23 @@ function createGameCard(game) {
 
   card.href = game.path;
   card.className = 'game-card';
-  card.target = '_blank';
   card.rel = 'noopener noreferrer';
   card.setAttribute('aria-label', `${game.title}をプレイ`);
 
-  // サムネイル領域
+  // 通常のリンク移動ではなく、Play Off!内で開く
+  card.addEventListener('click', event => {
+    event.preventDefault();
+    openGame(game);
+  });
+
   const thumbnail = document.createElement('div');
   thumbnail.className = 'game-thumbnail game-thumbnail-fallback';
   thumbnail.setAttribute('aria-hidden', 'true');
 
-  // 画像が読み込めない場合の代替表示
   const fallback = document.createElement('span');
   fallback.textContent = [...game.title].slice(0, 2).join('');
   thumbnail.appendChild(fallback);
 
-  // サムネイル画像
   if (game.thumb) {
     const img = document.createElement('img');
 
@@ -181,15 +895,11 @@ function createGameCard(game) {
     img.loading = 'lazy';
     img.decoding = 'async';
 
-    // 読み込み失敗時は画像を取り除く
-    img.onerror = () => {
-      img.remove();
-    };
+    img.onerror = () => img.remove();
 
     thumbnail.appendChild(img);
   }
 
-  // ゲーム情報
   const info = document.createElement('div');
   info.className = 'game-info';
 
@@ -197,7 +907,6 @@ function createGameCard(game) {
   heading.className = 'game-title';
   heading.textContent = game.title;
 
-  // 複数ジャンルを表示
   const genre = document.createElement('span');
   genre.className = 'game-genre';
   genre.textContent = getGameGenres(game)
@@ -239,7 +948,7 @@ function createSection(title, sectionGames, className = '') {
   const grid = document.createElement('div');
   grid.className = 'games-grid';
 
-  sectionGames.forEach((game) => {
+  sectionGames.forEach(game => {
     grid.appendChild(createGameCard(game));
   });
 
@@ -262,16 +971,13 @@ function renderGames() {
     .trim()
     .toLocaleLowerCase('ja');
 
-  // ジャンルと検索ワードで絞り込み
-  const filtered = games.filter((game) => {
+  const filtered = games.filter(game => {
     const gameGenres = getGameGenres(game);
 
-    // 複数ジャンルに対応
     const genreMatch =
       activeGenre === 'all' ||
       gameGenres.includes(activeGenre.toLowerCase());
 
-    // タイトル・ジャンル名・ジャンルIDで検索
     const searchText = [
       game.title,
       ...gameGenres.map(getGenreLabel),
@@ -284,7 +990,6 @@ function renderGames() {
     return genreMatch && searchMatch;
   });
 
-  // 検索結果がない場合
   if (filtered.length === 0) {
     container.replaceChildren();
 
@@ -301,12 +1006,9 @@ function renderGames() {
 
   const sections = [];
 
-  // ===================================================
   // 人気ゲーム
-  // ===================================================
-
   if (activeGenre === 'all' && !term) {
-    const popular = filtered.filter((game) =>
+    const popular = filtered.filter(game =>
       sectionConfig.popularGamePaths.includes(game.path)
     );
 
@@ -321,12 +1023,7 @@ function renderGames() {
     }
   }
 
-  // ===================================================
-  // ジャンル別セクション
-  // ===================================================
-
-  // 全ゲームのジャンルを取得
-  // 複数ジャンルも自動的に展開する
+  // ジャンル別
   const genres = [
     ...new Set(
       filtered.flatMap(game => getGameGenres(game))
@@ -338,10 +1035,9 @@ function renderGames() {
     return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
   });
 
-  // ジャンルごとにゲームを表示
-  genres.forEach((genre) => {
-    const genreGames = filtered.filter(
-      game => getGameGenres(game).includes(genre)
+  genres.forEach(genre => {
+    const genreGames = filtered.filter(game =>
+      getGameGenres(game).includes(genre)
     );
 
     const section = createSection(
@@ -354,36 +1050,24 @@ function renderGames() {
     }
   });
 
-  // ===================================================
   // 追加特集
-  // ===================================================
-
   if (activeGenre === 'all' && !term) {
     const custom = new Map();
 
     Object.entries(sectionConfig.additionalSections).forEach(
       ([path, names]) => {
-        const game = filtered.find(
-          entry => entry.path === path
-        );
+        const game = filtered.find(entry => entry.path === path);
 
-        if (!game || !Array.isArray(names)) {
-          return;
-        }
+        if (!game || !Array.isArray(names)) return;
 
-        names.forEach((name) => {
+        names.forEach(name => {
           if (!custom.has(name)) {
             custom.set(name, []);
           }
 
           const sectionGames = custom.get(name);
 
-          // 同じゲームが同じ特集に重複しないようにする
-          if (
-            !sectionGames.some(
-              entry => entry.path === game.path
-            )
-          ) {
+          if (!sectionGames.some(entry => entry.path === game.path)) {
             sectionGames.push(game);
           }
         });
@@ -399,7 +1083,6 @@ function renderGames() {
     });
   }
 
-  // DOMにまとめて反映
   container.replaceChildren(...sections);
 }
 
@@ -415,11 +1098,11 @@ if (searchInput) {
 // CATEGORY BUTTONS
 // =====================================================
 
-categoryButtons.forEach((button) => {
+categoryButtons.forEach(button => {
   button.addEventListener('click', () => {
     activeGenre = button.dataset.genre || 'all';
 
-    categoryButtons.forEach((item) => {
+    categoryButtons.forEach(item => {
       const selected = item === button;
 
       item.classList.toggle('active', selected);
@@ -447,6 +1130,16 @@ if (menuToggle) {
     );
   });
 }
+
+// =====================================================
+// KEYBOARD
+// =====================================================
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && playerScreen && !document.fullscreenElement) {
+    closeGame();
+  }
+});
 
 // =====================================================
 // INITIALIZE
