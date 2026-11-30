@@ -1,5 +1,5 @@
 const games = [
-  { id: 1, title: 'Brawl Stars', genre: 'action', path: 'Games/Brawl%20Stars.html', thumb: 'https://www.4gamer.net/games/384/G038494/20181213131/TN/001.jpg' },
+  { id: 1, title: 'Brawl Stars', genre: 'action', path: 'Games/Brawl%20Stars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTB1h_BjxQ.png' },
   { id: 2, title: 'Drift Hunters', genre: 'racing', path: 'Games/Drift%20Hunters.html', thumb: 'https://imgs.crazygames.com/games/drift-hunters/cover-1656950639575.png?metadata=none&quality=100&width=1200&height=630&fit=crop' },
   { id: 3, title: 'Geometry Dash', genre: 'action', path: 'Games/Geometry%20Dash.html', thumb: 'https://imgs.crazygames.com/games/geometry-dash-online/cover_16x9-1732744370399.png?metadata=none&quality=60&height=7089' },
   { id: 4, title: 'Madalin Stunt Cars 2', genre: 'racing', path: 'Games/Madalin%20Stunt%20Cars%202', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNO5-ZGXM41qjQ_UwUKrS35OyZrHkyiFTr4rGHHO-HUQ&s=10' },
