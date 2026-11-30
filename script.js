@@ -91,15 +91,61 @@ function escapeHTML(value) {
 function getGenreLabel(genre) {
   return genreLabels[genre.toLowerCase()] || 'その他';
 }
+
 function createGameCard(game) {
   const title = escapeHTML(game.title);
   const path = escapeHTML(game.path);
   const initials = escapeHTML([...game.title].slice(0, 2).join(''));
-  return `<a href="${path}" class="game-card" target="_blank" rel="noopener noreferrer" aria-label="${title}をプレイ">
-    <div class="game-thumbnail game-thumbnail-fallback" aria-hidden="true"><span>${initials}</span></div>
-    <div class="game-info"><h3 class="game-title">${title}</h3><span class="game-genre">${escapeHTML(getGenreLabel(game.genre))}</span>
-      <span class="card-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg></span>
-    </div></a>`;
+
+  const card = document.createElement('a');
+  card.href = game.path;
+  card.className = 'game-card';
+  card.target = '_blank';
+  card.rel = 'noopener noreferrer';
+  card.setAttribute('aria-label', `${game.title}をプレイ`);
+
+  const thumbnail = document.createElement('div');
+  thumbnail.className = 'game-thumbnail game-thumbnail-fallback';
+  thumbnail.setAttribute('aria-hidden', 'true');
+
+  const fallback = document.createElement('span');
+  fallback.textContent = initials;
+  thumbnail.appendChild(fallback);
+
+  if (game.thumb) {
+    const img = document.createElement('img');
+    img.src = game.thumb;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    img.onerror = () => img.remove();
+
+    thumbnail.appendChild(img);
+  }
+
+  const info = document.createElement('div');
+  info.className = 'game-info';
+
+  const heading = document.createElement('h3');
+  heading.className = 'game-title';
+  heading.textContent = game.title;
+
+  const genre = document.createElement('span');
+  genre.className = 'game-genre';
+  genre.textContent = getGenreLabel(game.genre);
+
+  const open = document.createElement('span');
+  open.className = 'card-open';
+  open.setAttribute('aria-hidden', 'true');
+  open.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>';
+
+  info.append(heading, genre, open);
+  card.append(thumbnail, info);
+
+  return card;
+
+
 }
 
 function createGameCard(game) {
