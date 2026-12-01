@@ -21,8 +21,8 @@ button, input { font: inherit; }
 .topbar { position: sticky; top: 0; z-index: 20; height: 72px; display: flex; align-items: center; gap: 18px; padding: 0 24px; background: var(--topbar); border-bottom: 1px solid #25262c; }
 .brand { display: flex; align-items: center; gap: 9px; min-width: 190px; font-size: 1.18rem; font-weight: 850; letter-spacing: -.04em; }
 .brand-icon {
-  width: 52px !important;
-  height: 52px !important;
+  width: 80px !important;
+  height: 80px !important;
   object-fit: contain;
 }
 .icon-button { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
@@ -78,8 +78,8 @@ body.sidebar-collapsed .content { margin-left: 0; }
 @media (min-width: 1450px) { .games-grid { grid-auto-columns: minmax(205px, 1fr); } }
 @media (max-width: 900px) { :root { --sidebar-width: 190px; } .topbar { gap: 10px; padding: 0 16px; } .brand { min-width: 150px; } .content { padding: 22px 18px 48px; } .games-grid { grid-auto-columns: minmax(175px, 1fr); } }
 @media (max-width: 640px) { .topbar { height: 62px; gap: 8px; padding: 0 10px; } .brand { min-width: auto; font-size: .95rem; } .brand img {
-  width: 52px;
-  height: 52px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
 } .search-wrap { width: auto; flex: 1; margin: 0 0 0 auto; padding: 0 12px; } #searchInput { height: 38px; font-size: .82rem; } .header-link { display: none; } .sidebar { top: 62px; width: min(280px, 82vw); box-shadow: 14px 0 32px rgba(0,0,0,.25); } .content { margin-left: 0; padding: 16px 14px 40px; } body:not(.sidebar-collapsed) .sidebar { transform: translateX(0); } body.sidebar-collapsed .sidebar { transform: translateX(-100%); } .welcome { min-height: 138px; margin-bottom: 22px; padding: 22px 19px; border-radius: 13px; } .welcome h1 { font-size: 1.45rem; } #allGamesContainer { gap: 26px; } .section-heading h2 { font-size: 1.1rem; } .games-grid { grid-auto-columns: minmax(150px, 44vw); gap: 10px; } .game-card { border-radius: 11px; } .game-info { min-height: 48px; padding: 8px 10px; } .game-title { font-size: .82rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
