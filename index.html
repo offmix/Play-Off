@@ -28,31 +28,47 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 600px) {
-      .header-right {
-        gap: 8px;
-      }
+    /* クラッシュ注意ラベル */
+    .crash-warning-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      margin-top: 8px;
+      padding: 5px 8px;
+      border: 1px solid #805d28;
+      border-radius: 6px;
+      background: #302516;
+      color: #ffcf70;
+      font-size: .72rem;
+      font-weight: 750;
+      line-height: 1.4;
+    }
 
-      .visitor-counter {
-        width: 85px;
-      }
+    @media (max-width: 600px) {
+      .header-right { gap: 8px; }
+      .visitor-counter { width: 85px; }
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="カテゴリを開閉" aria-expanded="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2Zm0-5h18v-2H3v2Zm0-7v2h18V6H3Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 18h18v-2H3v2Zm0-5h18v-2H3v2Zm0-7v2h18V6H3Z"/>
+      </svg>
     </button>
 
-    <a class="brand" href="/" aria-label="Play Off! ホーム">
-      <img src="image/favicon.svg" alt="" class="brand-icon">
-      <span>Play Off!</span>
+    <a class="brand" href="/" aria-label="ホーム">
+      <img src="image/Icon.svg" alt="" class="brand-icon">
     </a>
 
     <label class="search-wrap" for="searchInput">
       <input id="searchInput" type="search" placeholder="ゲームやカテゴリを検索" autocomplete="off" aria-label="ゲームやカテゴリを検索">
-      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5a4.5 4.5 0 0 1-4.5 4.5Z"/></svg>
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5a4.5 4.5 0 0 1-4.5 4.5Z"/>
+      </svg>
     </label>
 
     <div class="header-right">
@@ -116,6 +132,20 @@
       </section>
     </main>
   </div>
+
+  <script>
+    /*
+     * クラッシュ注意対象ゲームの設定
+     * script.js 側でカードに警告を表示する処理を追加する際にも使用する。
+     *
+     * ゲーム名またはパスを登録:
+     * 'Super Star Car'
+     * 'Games/Super Star Car.html'
+     */
+    window.CRASH_WARNING_GAMES = [
+      // ここに対象ゲームを追加
+    ];
+  </script>
 
   <script src="script.js"></script>
 </body>
