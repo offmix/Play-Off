@@ -20,7 +20,7 @@ const sectionConfig = {
 // =====================================================
 
 const games = [
-  { id: 1, title: 'Brawl Stars 3D', genre: 'action', path: 'Games/Brawl Simulator 3D.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTB1h_BjxQ.png' },
+  { id: 1, title: 'Brawl Stars 3D', genre: 'action', path: 'Games/Brawl Simulator 3D.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaP5mmKu4n0hL5fauzhWdxcRiTJrYZDDcF_SsoqtCYcA&s=10' },
   { id: 2, title: 'Drift Hunters', genre: 'racing', path: 'Games/Drift Hunters.html', thumb: 'https://imgs.crazygames.com/games/drift-hunters/cover-1656950639575.png?metadata=none&quality=100&width=1200&height=630&fit=crop' },
   { id: 3, title: 'Geometry Dash', genre: 'action', path: 'Games/Geometry Dash.html', thumb: 'https://imgs.crazygames.com/games/geometry-dash-online/cover_16x9-1732744370399.png?metadata=none&quality=60&height=7089' },
   { id: 4, title: 'Madalin Stunt Cars 2', genre: 'racing', path: 'Games/Madalin Stunt Cars 2.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNO5-ZGXM41qjQ_UwUKrS35OyZrHkyiFTr4rGHHO-HUQ&s=10' },
@@ -62,8 +62,8 @@ const games = [
   { id: 40, title: 'Super Star Car', genre: 'racing', path: 'Games/Super Star Car.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp5AOWKjbdvD0RHpYhWaExYyuPFnqBD0fAhgkSj3lWYw&s' },
   { id: 41, title: 'AquaPark.io', genre: 'iogame', path: 'Games/Aquapark.io.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQBlV_BjxQ.png' },
   { id: 42, title: 'FIFA 10', genre: 'sport', path: 'Games/FIFA 10.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClt_BjxQ.png' },
-  { id: 43, title: 'FIFA 11', genre: 'sport', path: 'Games/FIFA 11.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RSClh_BjxQ.png' },
-  { id: 44, title: 'Granny2', genre: 'horror', path: 'Games/Granny 2.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVAFh_BjxQ.png' },
+  { id: 43, title: 'FIFA 11', genre: 'sport', path: 'Games/FIFA 11.html', thumb: 'https://upload.wikimedia.org/wikipedia/en/f/f5/Fifa11_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original' },
+  { id: 44, title: 'Granny2', genre: 'horror', path: 'Games/Granny 2.html', thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1205040/capsule_616x353.jpg?t=1687544039' },
   { id: 45, title: 'Speed Stars', genre: 'sport', path: 'Games/Speed Stars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWBFt_BjxQ.png' },
   { id: 46, title: 'Fortzone Battle Royale', genre: 'Shooting', path: 'Games/Fortzone Battle Royale.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVAF1_BjxQ.png' },
   { id: 47, title: 'Rocket Goal.io', genre: 'iogame', path: 'Games/Rocket Goal.io.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RcAl1_BjxQ.png' },
