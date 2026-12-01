@@ -79,7 +79,9 @@ const games = [
   { id: 57, title: 'Highway Racer2', genre: 'racing', path: 'Games/Highway Racer 2.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RdAEMhGDU.png' },
   { id: 58, title: 'Highway Racer 2 REMASTERED', genre: 'racing', path: 'Games/Highway Racer 2 REMASTERED.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBFV_BjxQ.png' },
   { id: 59, title: 'JustFall.lol', genre: 'casual', path: 'Games/JustFall.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBFh_BjxQ.png' },
-  { id: 60, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' }
+  { id: 60, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' },
+   { id:61, title: 'Granny 3', genre: 'horror', path: 'Games/Granny 3.html', thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1707550/header.jpg?t=1707487045' }
+  
 ];
 
 // =====================================================
