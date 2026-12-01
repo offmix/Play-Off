@@ -22,9 +22,7 @@
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       width: 100%;
@@ -34,9 +32,7 @@
       color: var(--text);
     }
 
-    body {
-      min-height: 100vh;
-    }
+    body { min-height: 100vh; }
 
     .topbar {
       height: 68px;
@@ -63,24 +59,19 @@
       cursor: pointer;
     }
 
-    .back-button:hover {
-      background: #383b45;
-    }
+    .back-button:hover { background: #383b45; }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 1.15rem;
-      font-weight: 850;
-      letter-spacing: -.04em;
       text-decoration: none;
       color: white;
     }
 
     .brand img {
-      width: 31px;
-      height: 31px;
+      display: block;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
     }
 
@@ -159,6 +150,33 @@
       font-size: .8rem;
     }
 
+    .crash-warning {
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border: 1px solid #805d28;
+      border-radius: 10px;
+      background: #302516;
+      color: #ffe0a3;
+      line-height: 1.6;
+      font-size: .88rem;
+    }
+
+    .crash-warning.visible { display: flex; }
+
+    .warning-icon {
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .crash-warning strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #ffcf70;
+    }
+
     .controls {
       display: flex;
       align-items: center;
@@ -183,18 +201,14 @@
       transition: background .15s;
     }
 
-    .control-button:hover {
-      background: #383b45;
-    }
+    .control-button:hover { background: #383b45; }
 
     .control-button.primary {
       border-color: var(--accent-strong);
       background: var(--accent-strong);
     }
 
-    .control-button.primary:hover {
-      filter: brightness(1.12);
-    }
+    .control-button.primary:hover { filter: brightness(1.12); }
 
     .control-button svg {
       width: 18px;
@@ -214,13 +228,8 @@
       color: white;
     }
 
-    .error p {
-      margin: 0 0 20px;
-    }
-
-    .error a {
-      color: var(--accent);
-    }
+    .error p { margin: 0 0 20px; }
+    .error a { color: var(--accent); }
 
     :focus-visible {
       outline: 2px solid var(--accent);
@@ -234,17 +243,14 @@
         gap: 10px;
       }
 
-      .brand {
-        font-size: 1rem;
+      .brand img {
+        width: 33px;
+        height: 33px;
       }
 
-      .page-label {
-        display: none;
-      }
+      .page-label { display: none; }
 
-      main {
-        padding: 12px;
-      }
+      main { padding: 12px; }
 
       .game-frame {
         aspect-ratio: 16 / 10;
@@ -257,13 +263,9 @@
         flex-direction: column;
       }
 
-      .controls {
-        width: 100%;
-      }
+      .controls { width: 100%; }
 
-      .control-button {
-        flex: 1;
-      }
+      .control-button { flex: 1; }
     }
   </style>
 </head>
@@ -272,9 +274,8 @@
   <header class="topbar">
     <a class="back-button" href="index.html" aria-label="ホームに戻る">←</a>
 
-    <a class="brand" href="index.html">
-      <img src="image/favicon.svg" alt="">
-      <span>Play Off!</span>
+    <a class="brand" href="index.html" aria-label="ホームに戻る">
+      <img src="image/Icon.svg" alt="Play Off!">
     </a>
 
     <span class="page-label"></span>
@@ -291,10 +292,19 @@
       ></iframe>
     </div>
 
+    <section class="crash-warning" id="crashWarning" role="alert">
+      <span class="warning-icon" aria-hidden="true">⚠</span>
+      <div>
+        <strong>高負荷・クラッシュ注意</strong>
+        このゲームは端末に高い負荷がかかる場合があります。
+        ブラウザや端末がクラッシュする可能性があるため、プレイする際はご注意ください。
+      </div>
+    </section>
+
     <section class="game-info">
       <div>
         <h1 class="game-title" id="gameTitle">ゲームを読み込み中...</h1>
-        <p class="game-subtitle">Play Off! </p>
+        <p class="game-subtitle">ブラウザでプレイ中</p>
       </div>
 
       <div class="controls">
@@ -324,16 +334,50 @@
     const gamePath = params.get('game');
     const gameTitle = params.get('title') || 'Play Off!';
 
+    /*
+     * クラッシュ注意を表示するゲーム
+     * ゲーム名またはゲームパスを登録する。
+     *
+     * 例:
+     * 'Super Star Car',
+     * 'Games/Super Star Car.html'
+     */
+    const CRASH_WARNING_GAMES = [
+      // ここに対象ゲームを追加
+    ];
+
     const gameFrame = document.getElementById('gameFrame');
     const game = document.getElementById('game');
     const title = document.getElementById('gameTitle');
     const error = document.getElementById('error');
+    const crashWarning = document.getElementById('crashWarning');
 
     const fullscreenButton = document.getElementById('fullscreenButton');
     const homeButton = document.getElementById('homeButton');
 
     title.textContent = gameTitle;
     document.title = gameTitle + ' - Play Off!';
+
+    function normalizePath(path) {
+      return String(path || '')
+        .replace(/\\/g, '/')
+        .replace(/^\.?\//, '')
+        .toLowerCase();
+    }
+
+    const normalizedGamePath = normalizePath(gamePath);
+    const normalizedTitle = gameTitle.trim().toLowerCase();
+
+    const showCrashWarning = CRASH_WARNING_GAMES.some(item => {
+      const value = String(item).trim().toLowerCase();
+      return value &&
+        (value === normalizedTitle ||
+         normalizePath(value) === normalizedGamePath);
+    });
+
+    if (showCrashWarning) {
+      crashWarning.classList.add('visible');
+    }
 
     // ゲームURLを読み込む
     if (gamePath) {
@@ -378,7 +422,6 @@
     // 全画面状態に応じてボタン表示を変更
     document.addEventListener('fullscreenchange', () => {
       const isFullscreen = !!document.fullscreenElement;
-
       fullscreenButton.querySelector('span').textContent =
         isFullscreen ? '全画面を終了' : '全画面表示';
     });
