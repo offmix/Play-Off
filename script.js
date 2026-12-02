@@ -81,7 +81,8 @@ const games = [
   { id: 59, title: 'JustFall.lol', genre: 'casual', path: 'Games/JustFall.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXBFh_BjxQ.png' },
   { id: 60, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' },
    { id:61, title: 'Granny 3', genre: 'horror', path: 'Games/Granny 3.html', thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1707550/header.jpg?t=1707487045' },
-   { id:62, title: 'HighwayLegends', genre: ['racing', 'original'], path: 'Games/HighwayLegends.html', thumb: 'https://highwaylegends.edgeone.dev/file.png' }
+   { id:62, title: 'HighwayLegends', genre: ['racing', 'original'], path: 'Games/HighwayLegends.html', thumb: 'https://highwaylegends.edgeone.dev/file.png' },
+  { id:63, title: '3DFPS', genre: ['shooting', 'original'], path: 'Games/3DFPS.html', thumb: 'https://3dfps-image.edgeone.dev/file.png' }
   
 ];
 
