@@ -1,33 +1,1380 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Burnin' Rubber 5">
-    <title>Burnin' Rubber 5</title>
-    <style>
-      html,
-      body {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        overflow: hidden;
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>Burnin' Rubber 5 XS</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background:#08090c;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+#gameContainer{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:#000;
+}
+
+#gameContainer canvas{
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  outline:none;
+}
+
+#loadingScreen{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  background:#08090c;
+  transition:opacity .4s ease;
+}
+
+#loadingTitle{
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+#loadingSub{
+  color:#9297a3;
+  font-size:13px;
+}
+
+#progressOuter{
+  width:min(340px,75vw);
+  height:7px;
+  background:#252832;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+#progressInner{
+  width:0%;
+  height:100%;
+  background:#e5a52e;
+  transition:width .2s ease;
+}
+
+#progressText{
+  color:#d4d7df;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+
+#status{
+  color:#858b98;
+  font-size:12px;
+  text-align:center;
+  max-width:85vw;
+}
+
+#errorScreen{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#090a0e;
+  padding:30px;
+  overflow:auto;
+}
+
+#errorTitle{
+  color:#ff6565;
+  font-size:22px;
+  font-weight:bold;
+}
+
+#errorMessage{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#c4c8d1;
+  font-size:13px;
+  line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="gameContainer"></div>
+
+<div id="loadingScreen">
+  <div id="loadingTitle">BURNIN' RUBBER 5 XS</div>
+  <div id="loadingSub">UNITY WEBGL</div>
+  <div id="progressOuter">
+    <div id="progressInner"></div>
+  </div>
+  <div id="progressText">0%</div>
+  <div id="status">ゲームを読み込んでいます...</div>
+</div>
+
+<div id="errorScreen">
+  <div id="errorTitle">ゲームの起動に失敗しました</div>
+  <p id="errorMessage"></p>
+</div>
+
+<script>
+"use strict";
+
+/* URL SETTINGS */
+
+/*
+ * キャッシュ識別子。
+ * 毎回異なる値にして古いAssetBundleを避ける。
+ */
+const CACHE_BUSTER =
+  "br5xs-" + Date.now().toString(36);
+
+const ROOT =
+  "https://raw.githubusercontent.com/zenith-kamo/BurninRubber5-Fix/main/";
+
+const UNITY_LOADER_URL =
+  ROOT + "patch/js/UnityLoader.js";
+
+const BUILD_URL =
+  ROOT + "Build/BurninRubber5XS.json?br5xs_cb=" +
+  CACHE_BUSTER;
+
+const ASSET_BUNDLE_ROOT =
+  ROOT + "Build/AssetBundles/";
+
+/* GLOBAL SETTINGS */
+
+document.xURL = window.location.href;
+
+window.gameInstance = null;
+window.unityGame = null;
+window.pokiReady = false;
+window.pokiAdBlock = false;
+window.pokiBridge = null;
+
+const loadingScreen =
+  document.getElementById("loadingScreen");
+
+const progressInner =
+  document.getElementById("progressInner");
+
+const progressText =
+  document.getElementById("progressText");
+
+const statusText =
+  document.getElementById("status");
+
+const errorScreen =
+  document.getElementById("errorScreen");
+
+const errorMessage =
+  document.getElementById("errorMessage");
+
+function setStatus(message) {
+  statusText.textContent = message;
+}
+
+function setProgress(value) {
+  const percent = Math.max(
+    0,
+    Math.min(100, value * 100)
+  );
+
+  progressInner.style.width = percent + "%";
+  progressText.textContent =
+    Math.floor(percent) + "%";
+}
+
+function hideLoadingScreen() {
+  loadingScreen.style.opacity = "0";
+
+  setTimeout(function () {
+    loadingScreen.style.display = "none";
+  }, 450);
+}
+
+function showError(error) {
+  console.error("[Fatal]", error);
+
+  loadingScreen.style.display = "none";
+  errorScreen.style.display = "block";
+
+  errorMessage.textContent =
+    error && error.stack
+      ? error.stack
+      : String(error);
+}
+
+/* GLOBAL ERROR LOGGING */
+
+window.addEventListener("error", function (event) {
+  console.error(
+    "[Window Error]",
+    event.message,
+    event.filename,
+    event.lineno,
+    event.colno,
+    event.error
+  );
+});
+
+window.addEventListener(
+  "unhandledrejection",
+  function (event) {
+    console.error(
+      "[Unhandled Promise Rejection]",
+      event.reason
+    );
+  }
+);
+
+/* XHR RESPONSE TYPE COMPATIBILITY PATCH */
+
+(function installXHRCompatibility() {
+  const xhrState = new WeakMap();
+
+  const nativeOpen =
+    XMLHttpRequest.prototype.open;
+
+  const nativeResponseType =
+    Object.getOwnPropertyDescriptor(
+      XMLHttpRequest.prototype,
+      "responseType"
+    );
+
+  const nativeResponse =
+    Object.getOwnPropertyDescriptor(
+      XMLHttpRequest.prototype,
+      "response"
+    );
+
+  const nativeResponseText =
+    Object.getOwnPropertyDescriptor(
+      XMLHttpRequest.prototype,
+      "responseText"
+    );
+
+  const nativeOverrideMimeType =
+    XMLHttpRequest.prototype.overrideMimeType;
+
+  if (
+    !nativeResponseType ||
+    !nativeResponseType.get ||
+    !nativeResponseType.set ||
+    !nativeResponse ||
+    !nativeResponse.get ||
+    !nativeResponseText ||
+    !nativeResponseText.get
+  ) {
+    console.error(
+      "[XHR Patch] Native XHR descriptors unavailable."
+    );
+
+    return;
+  }
+
+  XMLHttpRequest.prototype.open = function (
+    method,
+    url,
+    async,
+    user,
+    password
+  ) {
+    xhrState.set(this, {
+      sync: async === false,
+      fallbackType: null,
+      mimeChanged: false,
+      url: String(url)
+    });
+
+    return nativeOpen.call(
+      this,
+      method,
+      url,
+      async,
+      user,
+      password
+    );
+  };
+
+  Object.defineProperty(
+    XMLHttpRequest.prototype,
+    "responseType",
+    {
+      configurable: true,
+      enumerable: nativeResponseType.enumerable,
+
+      get: function () {
+        const state = xhrState.get(this);
+
+        if (
+          state &&
+          state.fallbackType !== null
+        ) {
+          return state.fallbackType;
+        }
+
+        return nativeResponseType.get.call(this);
+      },
+
+      set: function (value) {
+        const state = xhrState.get(this);
+
+        try {
+          nativeResponseType.set.call(
+            this,
+            value
+          );
+
+          if (state) {
+            state.fallbackType = null;
+          }
+
+        } catch (error) {
+          if (
+            !error ||
+            error.name !== "InvalidAccessError"
+          ) {
+            throw error;
+          }
+
+          if (!state) {
+            throw error;
+          }
+
+          console.warn(
+            "[XHR Patch] Native responseType rejected:",
+            value,
+            "URL:",
+            state.url
+          );
+
+          state.fallbackType = value;
+
+          if (
+            value === "arraybuffer" &&
+            !state.mimeChanged &&
+            typeof nativeOverrideMimeType === "function"
+          ) {
+            try {
+              nativeOverrideMimeType.call(
+                this,
+                "text/plain; charset=x-user-defined"
+              );
+
+              state.mimeChanged = true;
+
+              console.log(
+                "[XHR Patch] Binary text fallback enabled."
+              );
+
+            } catch (mimeError) {
+              console.error(
+                "[XHR Patch] MIME fallback failed:",
+                mimeError
+              );
+            }
+          }
+        }
+      }
+    }
+  );
+
+  Object.defineProperty(
+    XMLHttpRequest.prototype,
+    "response",
+    {
+      configurable: true,
+      enumerable: nativeResponse.enumerable,
+
+      get: function () {
+        const state = xhrState.get(this);
+
+        if (
+          state &&
+          state.fallbackType === "arraybuffer"
+        ) {
+          let raw;
+
+          try {
+            raw = nativeResponseText.get.call(this);
+
+          } catch (error) {
+            console.error(
+              "[XHR Patch] responseText read failed:",
+              error
+            );
+
+            return null;
+          }
+
+          if (typeof raw !== "string") {
+            return null;
+          }
+
+          const bytes =
+            new Uint8Array(raw.length);
+
+          for (
+            let i = 0;
+            i < raw.length;
+            i++
+          ) {
+            bytes[i] =
+              raw.charCodeAt(i) & 255;
+          }
+
+          return bytes.buffer;
+        }
+
+        if (
+          state &&
+          state.fallbackType === "json"
+        ) {
+          let raw;
+
+          try {
+            raw = nativeResponseText.get.call(this);
+
+          } catch (error) {
+            return null;
+          }
+
+          try {
+            return JSON.parse(raw);
+
+          } catch (error) {
+            return null;
+          }
+        }
+
+        return nativeResponse.get.call(this);
+      }
+    }
+  );
+
+  console.log(
+    "[XHR Patch] Native-setter fallback installed."
+  );
+})();
+
+/* AUDIO COMPATIBILITY */
+
+(function () {
+  const AudioContextClass =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+  if (
+    AudioContextClass &&
+    !window.AudioContext
+  ) {
+    window.AudioContext = AudioContextClass;
+  }
+})();
+
+/* ASSET BUNDLE URL REWRITE + CACHE BUSTING */
+
+(function () {
+
+  function rewriteAssetURL(input) {
+    if (typeof input !== "string") {
+      return input;
+    }
+
+    let parsed;
+
+    try {
+      parsed = new URL(
+        input,
+        window.location.href
+      );
+
+    } catch (error) {
+      return input;
+    }
+
+    const match =
+      parsed.pathname.match(
+        /\/(track\d+\.unity3d)$/i
+      );
+
+    if (!match) {
+      return input;
+    }
+
+    const newURL =
+      ASSET_BUNDLE_ROOT +
+      match[1] +
+      "?br5xs_cb=" +
+      CACHE_BUSTER +
+      parsed.hash;
+
+    console.log(
+      "[AssetBundle URL]",
+      input,
+      "=>",
+      newURL
+    );
+
+    return newURL;
+  }
+
+  const previousOpen =
+    XMLHttpRequest.prototype.open;
+
+  XMLHttpRequest.prototype.open = function (
+    method,
+    url,
+    async,
+    user,
+    password
+  ) {
+    const rewritten =
+      rewriteAssetURL(url);
+
+    if (
+      typeof rewritten === "string" &&
+      /track\d+\.unity3d/i.test(rewritten)
+    ) {
+      this.addEventListener(
+        "loadend",
+        function () {
+          console.log(
+            "[AssetBundle XHR Result]",
+            rewritten,
+            "HTTP:",
+            this.status,
+            "readyState:",
+            this.readyState,
+            "Content-Length:",
+            this.getResponseHeader("content-length")
+          );
+        }
+      );
+    }
+
+    return previousOpen.call(
+      this,
+      method,
+      rewritten,
+      async,
+      user,
+      password
+    );
+  };
+
+  if (window.fetch) {
+    const previousFetch =
+      window.fetch.bind(window);
+
+    window.fetch = function (
+      input,
+      init
+    ) {
+      const originalURL =
+        typeof input === "string"
+          ? input
+          : input && input.url;
+
+      const rewritten =
+        rewriteAssetURL(originalURL);
+
+      if (rewritten !== originalURL) {
+        if (input instanceof Request) {
+          input = new Request(
+            rewritten,
+            input
+          );
+
+        } else {
+          input = rewritten;
+        }
       }
 
-      iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 0;
+      return previousFetch(input, init)
+        .then(function (response) {
+
+          if (
+            typeof rewritten === "string" &&
+            /track\d+\.unity3d/i.test(rewritten)
+          ) {
+            console.log(
+              "[AssetBundle Fetch Result]",
+              rewritten,
+              "HTTP:",
+              response.status,
+              "Content-Length:",
+              response.headers.get("content-length")
+            );
+          }
+
+          return response;
+        })
+        .catch(function (error) {
+          console.error(
+            "[AssetBundle Fetch Error]",
+            rewritten,
+            error
+          );
+
+          throw error;
+        });
+    };
+  }
+
+  console.log(
+    "[AssetBundle] URL rewrite, logging and cache busting installed."
+  );
+
+})();
+
+/* POKI UNITY BRIDGE COMPATIBILITY */
+
+(function () {
+
+  function sendUnityMessage(
+    objectName,
+    methodName,
+    parameter
+  ) {
+    const instance =
+      window.unityGame ||
+      window.gameInstance;
+
+    if (
+      !instance ||
+      typeof instance.SendMessage !== "function"
+    ) {
+      console.warn(
+        "[Poki Bridge] SendMessage unavailable:",
+        objectName,
+        methodName
+      );
+
+      return false;
+    }
+
+    try {
+      if (parameter === undefined) {
+        instance.SendMessage(
+          objectName,
+          methodName
+        );
+
+      } else {
+        instance.SendMessage(
+          objectName,
+          methodName,
+          String(parameter)
+        );
       }
-    </style>
-  </head>
-  <body>
-    <iframe
-      src="https://pramuwaskito.github.io/BurninRubber5/"
-      title="Burnin' Rubber 5"
-      allow="autoplay; fullscreen; gamepad"
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
-  </body>
+
+      console.log(
+        "[Poki Bridge] Unity message sent:",
+        objectName,
+        methodName,
+        parameter
+      );
+
+      return true;
+
+    } catch (error) {
+      console.error(
+        "[Poki Bridge] SendMessage failed:",
+        error
+      );
+
+      return false;
+    }
+  }
+
+  const PokiSDK = {
+
+    init: function () {
+      console.log("[Poki] init requested");
+
+      return Promise.resolve("InitDone");
+    },
+
+    setDebug: function (debug) {
+      console.log("[Poki] setDebug:", debug);
+    },
+
+    setDebugTouchOverlayController: function (debug) {
+      console.log(
+        "[Poki] setDebugTouchOverlayController:",
+        debug
+      );
+    },
+
+    isAdBlocked: function () {
+      return false;
+    },
+
+    happyTime: function (scale) {
+      console.log("[Poki] happyTime:", scale);
+    },
+
+    gameLoadingStart: function () {
+      console.log("[Poki] gameLoadingStart");
+    },
+
+    gameLoadingProgress: function (progress) {
+      console.log(
+        "[Poki] gameLoadingProgress:",
+        progress
+      );
+    },
+
+    gameLoadingFinished: function () {
+      console.log("[Poki] gameLoadingFinished");
+    },
+
+    gameplayStart: function () {
+      console.log("[Poki] gameplayStart");
+    },
+
+    gameplayStop: function () {
+      console.log("[Poki] gameplayStop");
+    },
+
+    commercialBreak: function () {
+      console.log("[Poki] commercialBreak");
+
+      return Promise.resolve(true);
+    },
+
+    rewardedBreak: function () {
+      console.log("[Poki] rewardedBreak");
+
+      return Promise.resolve(true);
+    },
+
+    displayAd: function () {
+      console.log(
+        "[Poki] displayAd",
+        arguments
+      );
+    },
+
+    destroyAd: function () {
+      console.log(
+        "[Poki] destroyAd",
+        arguments
+      );
+    },
+
+    getLanguage: function () {
+      return "en";
+    },
+
+    getCountryCode: function () {
+      return "US";
+    },
+
+    getDeviceInfo: function () {
+      return {
+        category: "desktop"
+      };
+    },
+
+    getURLParam: function () {
+      return "";
+    },
+
+    setPlayerData: function () {},
+
+    getPlayerData: function () {
+      return Promise.resolve(null);
+    },
+
+    customEvent: function () {
+      console.log(
+        "[Poki] customEvent",
+        arguments
+      );
+    },
+
+    shareableURL: function () {
+      return Promise.resolve(
+        window.location.href
+      );
+    },
+
+    initWithVideoHB: function () {
+      console.log("[Poki] initWithVideoHB");
+
+      return Promise.resolve("");
+    }
+  };
+
+  window.PokiSDK = PokiSDK;
+
+  window.initPokiBridge = function (bridgeName) {
+
+    console.log(
+      "[Poki Bridge] Requested:",
+      bridgeName
+    );
+
+    window.pokiBridge = bridgeName;
+
+    if (window.pokiReady) {
+      sendUnityMessage(
+        bridgeName,
+        "ready"
+      );
+
+    } else if (window.pokiAdBlock) {
+      sendUnityMessage(
+        bridgeName,
+        "adblock"
+      );
+    }
+
+    window.commercialBreak = function () {
+      console.log(
+        "[Poki Bridge] commercialBreak requested"
+      );
+
+      return PokiSDK.commercialBreak()
+        .then(function () {
+          sendUnityMessage(
+            bridgeName,
+            "commercialBreakCompleted"
+          );
+        });
+    };
+
+    window.rewardedBreak = function () {
+      console.log(
+        "[Poki Bridge] rewardedBreak requested"
+      );
+
+      return PokiSDK.rewardedBreak()
+        .then(function (result) {
+          sendUnityMessage(
+            bridgeName,
+            "rewardedBreakCompleted",
+            result.toString()
+          );
+        });
+    };
+  };
+
+  PokiSDK.init()
+    .then(function () {
+      window.pokiReady = true;
+      window.pokiAdBlock = false;
+
+      console.log("[Poki] SDK initialized.");
+
+      if (window.pokiBridge) {
+        sendUnityMessage(
+          window.pokiBridge,
+          "ready"
+        );
+      }
+    })
+    .catch(function (error) {
+      window.pokiReady = false;
+      window.pokiAdBlock = true;
+
+      console.warn(
+        "[Poki] SDK initialization failed:",
+        error
+      );
+
+      if (window.pokiBridge) {
+        sendUnityMessage(
+          window.pokiBridge,
+          "adblock"
+        );
+      }
+    });
+
+  console.log(
+    "[Poki] Unity Bridge compatibility installed."
+  );
+
+})();
+
+/* UNITY CONFIG */
+
+window.config = {
+  loader: "unity",
+  debug: false,
+  maxRatio: 1.7777777777777777,
+  minRatio: 0.5625,
+  title: "BurninRubber5XS",
+  unityWebglBuildUrl: BUILD_URL
+};
+
+/* UNITY FRAMEWORK LOADER PATCH */
+
+function installFrameworkLoaderPatch() {
+
+  if (!window.UnityLoader) {
+    throw new Error(
+      "UnityLoader が見つかりません。"
+    );
+  }
+
+  const originalLoadCode =
+    window.UnityLoader.loadCode;
+
+  if (
+    typeof originalLoadCode !== "function"
+  ) {
+    throw new Error(
+      "UnityLoader.loadCode が見つかりません。"
+    );
+  }
+
+  window.UnityLoader.loadCode = function (
+    frameworkData,
+    callback,
+    parameters
+  ) {
+
+    console.log(
+      "[Framework Patch] loadCode called."
+    );
+
+    let binary;
+
+    if (
+      frameworkData instanceof ArrayBuffer
+    ) {
+      binary = new Uint8Array(
+        frameworkData
+      );
+
+    } else if (
+      ArrayBuffer.isView(frameworkData)
+    ) {
+      binary = new Uint8Array(
+        frameworkData.buffer,
+        frameworkData.byteOffset,
+        frameworkData.byteLength
+      );
+
+    } else if (
+      typeof frameworkData === "string"
+    ) {
+      binary = new TextEncoder().encode(
+        frameworkData
+      );
+
+    } else {
+      console.error(
+        "[Framework Patch] Unsupported framework data:",
+        frameworkData
+      );
+
+      return originalLoadCode.apply(
+        this,
+        arguments
+      );
+    }
+
+    if (
+      !window.UnityLoader.Cryptography ||
+      typeof window.UnityLoader.Cryptography.md5 !== "function"
+    ) {
+      throw new Error(
+        "UnityLoader.Cryptography.md5 が利用できません。"
+      );
+    }
+
+    const digest =
+      window.UnityLoader.Cryptography.md5(
+        binary
+      );
+
+    const hash = Array.from(digest)
+      .map(function (byte) {
+        return (
+          "0" + byte.toString(16)
+        ).slice(-2);
+      })
+      .join("");
+
+    console.log(
+      "[Framework Patch] MD5:",
+      hash
+    );
+
+    const source =
+      new TextDecoder("utf-8").decode(
+        binary
+      );
+
+    console.log(
+      "[Framework Patch] Source length:",
+      source.length
+    );
+
+    if (!source.includes("UnityModule")) {
+      console.error(
+        "[Framework Patch] UnityModule not detected."
+      );
+
+      return originalLoadCode.apply(
+        this,
+        arguments
+      );
+    }
+
+    const patchedSource =
+      "UnityLoader[" +
+      JSON.stringify(hash) +
+      "] = (function(){\n" +
+      source +
+      "\n;return UnityModule;\n})();";
+
+    const blob = new Blob(
+      [patchedSource],
+      {
+        type: "application/javascript"
+      }
+    );
+
+    const blobURL =
+      URL.createObjectURL(blob);
+
+    const script =
+      document.createElement("script");
+
+    if (window.UnityLoader.Blobs) {
+      window.UnityLoader.Blobs[blobURL] =
+        parameters;
+    }
+
+    script.src = blobURL;
+
+    script.onload = function () {
+      URL.revokeObjectURL(blobURL);
+
+      const registered =
+        window.UnityLoader[hash];
+
+      console.log(
+        "[Framework Patch] Registered type:",
+        typeof registered
+      );
+
+      if (
+        typeof registered !== "function"
+      ) {
+        showError(
+          "UnityModuleの登録に失敗しました。\nHash: " +
+          hash
+        );
+
+        return;
+      }
+
+      if (typeof callback === "function") {
+        callback(hash);
+      }
+    };
+
+    script.onerror = function () {
+      URL.revokeObjectURL(blobURL);
+
+      showError(
+        "Unity Frameworkの実行に失敗しました。"
+      );
+    };
+
+    document.body.appendChild(script);
+  };
+
+  console.log(
+    "[Framework Patch] loadCode override installed."
+  );
+}
+
+/* LOAD UNITY LOADER */
+
+async function loadUnityLoader() {
+
+  setStatus(
+    "UnityLoaderを取得しています..."
+  );
+
+  const response = await fetch(
+    UNITY_LOADER_URL,
+    {
+      cache: "no-store"
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      "UnityLoader取得失敗: HTTP " +
+      response.status
+    );
+  }
+
+  const source =
+    await response.text();
+
+  console.log(
+    "[UnityLoader] fetched",
+    source.length,
+    "chars"
+  );
+
+  const blob = new Blob(
+    [source],
+    {
+      type: "application/javascript"
+    }
+  );
+
+  const blobURL =
+    URL.createObjectURL(blob);
+
+  await new Promise(function (
+    resolve,
+    reject
+  ) {
+
+    const script =
+      document.createElement("script");
+
+    script.src = blobURL;
+
+    script.onload = function () {
+      URL.revokeObjectURL(blobURL);
+
+      console.log(
+        "[UnityLoader] executed successfully."
+      );
+
+      resolve();
+    };
+
+    script.onerror = function () {
+      URL.revokeObjectURL(blobURL);
+
+      reject(
+        new Error(
+          "UnityLoaderの実行に失敗しました。"
+        )
+      );
+    };
+
+    document.head.appendChild(script);
+  });
+
+  if (!window.UnityLoader) {
+    throw new Error(
+      "UnityLoader が初期化されませんでした。"
+    );
+  }
+
+  installFrameworkLoaderPatch();
+}
+
+/* START UNITY GAME */
+
+function startGame() {
+
+  setStatus(
+    "Unityゲームを起動しています..."
+  );
+
+  if (
+    !window.UnityLoader ||
+    typeof window.UnityLoader.instantiate !== "function"
+  ) {
+    throw new Error(
+      "UnityLoader.instantiate が利用できません。"
+    );
+  }
+
+  const moduleConfig = {
+
+    CachedXMLHttpRequestDisable: true,
+
+    setInterval:
+      window.setInterval.bind(window),
+
+    clearInterval:
+      window.clearInterval.bind(window),
+
+    setTimeout:
+      window.setTimeout.bind(window),
+
+    clearTimeout:
+      window.clearTimeout.bind(window),
+
+    /*
+     * Unity内部の標準ログを記録する。
+     */
+    print: function () {
+      console.log(
+        "[Unity Print]",
+        ...arguments
+      );
+    },
+
+    printErr: function () {
+      console.error(
+        "[Unity PrintErr]",
+        ...arguments
+      );
+    },
+
+    onAbort: function (reason) {
+      console.error(
+        "[Unity Abort]",
+        reason
+      );
+    },
+
+    onRuntimeInitialized: function () {
+
+      console.log(
+        "[Unity] Runtime initialized successfully."
+      );
+
+      setStatus(
+        "ゲーム起動完了"
+      );
+
+      setProgress(1);
+
+      window.PokiSDK.gameLoadingFinished();
+
+      hideLoadingScreen();
+
+      console.log(
+        "[Unity] Canvas:",
+        window.gameInstance &&
+        window.gameInstance.Module &&
+        window.gameInstance.Module.canvas
+      );
+    }
+  };
+
+  window.PokiSDK.gameLoadingStart();
+
+  window.gameInstance =
+    window.UnityLoader.instantiate(
+      "gameContainer",
+      BUILD_URL,
+      {
+        Module: moduleConfig,
+
+        onProgress: function (
+          gameInstance,
+          progress
+        ) {
+
+          setProgress(progress);
+
+          if (progress < 1) {
+            setStatus(
+              "ゲームデータを読み込んでいます..."
+            );
+
+          } else {
+            setStatus(
+              "Unityランタイムを初期化しています..."
+            );
+
+            console.log(
+              "[Unity] Download complete. Waiting for runtime initialization."
+            );
+          }
+        },
+
+        compatibilityCheck: function (
+          unityInstance,
+          onsuccess,
+          onerror
+        ) {
+          if (
+            typeof onsuccess === "function"
+          ) {
+            onsuccess();
+          }
+        }
+      }
+    );
+
+  window.unityGame =
+    window.gameInstance;
+
+  console.log(
+    "[Unity] Game instance created."
+  );
+}
+
+/* STARTUP */
+
+async function initialize() {
+
+  try {
+    console.log(
+      "[Environment] URL:",
+      window.location.href
+    );
+
+    console.log(
+      "[Environment] documentURI:",
+      document.documentURI
+    );
+
+    console.log(
+      "[Environment] Cache Buster:",
+      CACHE_BUSTER
+    );
+
+    document.xURL =
+      window.location.href;
+
+    await loadUnityLoader();
+
+    startGame();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+if (
+  document.readyState === "loading"
+) {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initialize
+  );
+
+} else {
+  initialize();
+}
+</script>
+
+</body>
 </html>
