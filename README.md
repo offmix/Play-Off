@@ -38,7 +38,7 @@ Play Off！はブラウザで遊べるゲームを集めているゾ〜。
  - [ ] セーブデータを保存できるように。
  - [ ] 左のサイドバーをCrazyGamesに近づけたい。
  - [x] 1v1.lolなどの追加
- - [ ] Burnin' Rubber 5 XSをiframe埋め込み依存から脱却
+ - [x] Burnin' Rubber 5 XSをiframe埋め込み依存から脱却(無事脱却！zenith-dev様、ありがとうございます。)
  - [ ] 一部ゲームの不具合を直す
  - [ ] SupaBaseとかのバックエンドつけよう
 
