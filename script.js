@@ -83,7 +83,8 @@ const games = [
    { id:61, title: 'Granny 3', genre: 'horror', path: 'Games/Granny 3.html', thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1707550/header.jpg?t=1707487045' },
    { id:62, title: 'HighwayLegends', genre: ['racing', 'original'], path: 'Games/HighwayLegends.html', thumb: 'https://highwaylegends.edgeone.dev/file.png' },
   { id:63, title: '3DFPS', genre: ['shooting', 'original'], path: 'Games/3DFPS.html', thumb: 'https://3dfps-image.edgeone.dev/file.png' },
-  { id:63, title: '伝統色Q', genre: ['casual', 'original'], path: 'Games/伝統色Q.html', thumb: 'https://dento-q.edgeone.dev/file.png' }
+  { id:63, title: '伝統色Q', genre: ['casual', 'original'], path: 'Games/伝統色Q.html', thumb: 'https://dento-q.edgeone.dev/file.png' },
+  { id:63, title: 'Sim World', genre: ['casual', 'original', 'simulator'], path: 'Games/SimWorld.html', thumb: 'https://sim-world-image.edgeone.dev/file.png' }
   
 ];
 
