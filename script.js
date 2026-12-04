@@ -87,7 +87,8 @@ const games = [
   { id:63, title: 'Sim World', genre: ['casual', 'original', 'simulator'], path: 'Games/SimWorld.html', thumb: 'https://sim-world-image.edgeone.dev/file.png' },
    { id:64, title: 'Draw Joust', genre: 'casual', path: 'Games/Draw Joust.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAlR_BjxQ.png' },
   { id:65, title: 'Draw the Hill', genre: 'casual', path: 'Games/Draw the Hill.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXClp_BjxQ.png' },
-  { id:66, title: 'Flip Master', genre: 'casual', path: 'Games/Flip Master.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC19_BjxQ.png' }
+  { id:66, title: 'Flip Master', genre: 'casual', path: 'Games/Flip Master.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC19_BjxQ.png' },
+   { id:67, title: 'Mega Car Jumps', genre: ['casual' ,'racing'], path: 'Games/Mega Car Jumps.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC1R_BjxQ.png' }
   
 ];
 
