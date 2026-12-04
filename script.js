@@ -7,7 +7,7 @@ const sectionConfig = {
     'Games/Brawl Simulator 3D.html',
     'Games/Mr.Racer.html',
     'Games/subway-surfers.html',
-    'Games/Super Star Car.html'
+    'Games/3DFPS.html'
   ],
 
   additionalSections: {
@@ -84,7 +84,10 @@ const games = [
    { id:62, title: 'HighwayLegends', genre: ['racing', 'original'], path: 'Games/HighwayLegends.html', thumb: 'https://highwaylegends.edgeone.dev/file.png' },
   { id:63, title: '3DFPS', genre: ['shooting', 'original'], path: 'Games/3DFPS.html', thumb: 'https://3dfps-image.edgeone.dev/file.png' },
   { id:63, title: '伝統色Q', genre: ['casual', 'original'], path: 'Games/伝統色Q.html', thumb: 'https://dento-q.edgeone.dev/file.png' },
-  { id:63, title: 'Sim World', genre: ['casual', 'original', 'simulator'], path: 'Games/SimWorld.html', thumb: 'https://sim-world-image.edgeone.dev/file.png' }
+  { id:63, title: 'Sim World', genre: ['casual', 'original', 'simulator'], path: 'Games/SimWorld.html', thumb: 'https://sim-world-image.edgeone.dev/file.png' },
+   { id:64, title: 'Draw Joust', genre: 'casual', path: 'Games/Draw Joust.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAlR_BjxQ.png' },
+  { id:65, title: 'Draw the Hill', genre: 'casual', path: 'Games/Draw the Hill.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXClp_BjxQ.png' },
+  { id:66, title: 'Flip Master', genre: 'casual', path: 'Games/Flip Master.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC19_BjxQ.png' }
   
 ];
 
