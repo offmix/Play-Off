@@ -49,8 +49,8 @@ const games = [
   { id: 27, title: 'State.io', genre: 'iogame', path: 'Games/State.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4BVOE3RksR0e4Lsi4YqLF2K2bNmqUnt9hZx_OUQtlutQIvjAWbBd1gqc&s=10' },
   { id: 28, title: 'Super Liquid Soccer', genre: 'sport', path: 'Games/Super Liquid Soccer.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNYCLhBv8bowjDwLdcqOZM9urPZIy1ZjzxEzNaPOZvyg&s=10' },
   { id: 29, title: 'Parking Fury', genre: 'simulator', path: 'Games/Parking Fury.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh59TjyRGbd0b7XSUeDVTE6IGpMllQn_VVK5rkFT0Y-w&s' },
-  { id: 30, title: 'TimeShooter 2', genre: 'Shooting', path: 'Games/TimeShooter 2.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyL30bra8s6xhPNxHPwWhBYDoDkd7ZFMaV1jH18IUqIA&s=10' },
-  { id: 31, title: 'TimeShooter 1', genre: 'Shooting', path: 'Games/Time Shooter 1.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVC1R_BjxQ.png' },
+  { id: 30, title: 'TimeShooter 2', genre: ['Shooting', 'sento'], path: 'Games/TimeShooter 2.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyL30bra8s6xhPNxHPwWhBYDoDkd7ZFMaV1jH18IUqIA&s=10' },
+  { id: 31, title: 'TimeShooter 1', genre: ['Shooting', 'sento'], path: 'Games/Time Shooter 1.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVC1R_BjxQ.png' },
   { id: 32, title: 'Hole.io', genre: 'iogame', path: 'Games/Hole.io.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGCS_7Hoewind2my5HJd8DaPXtU1XlofdNzab-kngYMw&s=10' },
   { id: 33, title: 'CrazyCars', genre: 'racing', path: 'Games/CrazyCars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXAVx_BjxQ.png' },
   { id: 34, title: "Papa's Sushiria", genre: 'simulator', path: "Games/Papa's Sushiria.html", thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSX0C7Ua1fyQ0_lfxvj2OByX8rMVtiPpxfKoiPLUPljA&s=10' },
@@ -65,9 +65,9 @@ const games = [
   { id: 43, title: 'FIFA 11', genre: 'sport', path: 'Games/FIFA 11.html', thumb: 'https://upload.wikimedia.org/wikipedia/en/f/f5/Fifa11_Game_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original' },
   { id: 44, title: 'Granny2', genre: 'horror', path: 'Games/Granny 2.html', thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1205040/capsule_616x353.jpg?t=1687544039' },
   { id: 45, title: 'Speed Stars', genre: 'sport', path: 'Games/Speed Stars.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWBFt_BjxQ.png' },
-  { id: 46, title: 'Fortzone Battle Royale', genre: 'Shooting', path: 'Games/Fortzone Battle Royale.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVAF1_BjxQ.png' },
+  { id: 46, title: 'Fortzone Battle Royale', genre: ['Shooting', 'sento'], path: 'Games/Fortzone Battle Royale.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVAF1_BjxQ.png' },
   { id: 47, title: 'Rocket Goal.io', genre: 'iogame', path: 'Games/Rocket Goal.io.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RcAl1_BjxQ.png' },
-  { id: 48, title: '1v1.lol', genre: 'Shooting', path: 'Games/1v1.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRCkMhGDU.png' },
+  { id: 48, title: '1v1.lol', genre: ['Shooting', 'sento'], path: 'Games/1v1.lol.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRCkMhGDU.png' },
   { id: 49, title: 'A Small World Cup', genre: 'sport', path: 'Games/A Small World Cup.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQAVh_BjxQ.png' },
   { id: 50, title: 'CG FC 25', genre: 'sport', path: 'Games/CG FC 25.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RRBF5_BjxQ.png' },
   { id: 51, title: 'Super Hot', genre: 'Shooting', path: 'Games/Superhot.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAV5_BjxQ.png' },
@@ -82,7 +82,7 @@ const games = [
   { id: 60, title: 'Traffic Racer', genre: 'racing', path: 'Games/Traffic Racer.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RTAlp_BjxQ.png' },
    { id:61, title: 'Granny 3', genre: 'horror', path: 'Games/Granny 3.html', thumb: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1707550/header.jpg?t=1707487045' },
    { id:62, title: 'HighwayLegends', genre: ['racing', 'original'], path: 'Games/HighwayLegends.html', thumb: 'https://highwaylegends.edgeone.dev/file.png' },
-  { id:63, title: '3DFPS', genre: ['shooting', 'original'], path: 'Games/3DFPS.html', thumb: 'https://3dfps-image.edgeone.dev/file.png' },
+  { id:63, title: '3DFPS', genre: ['shooting', 'original', 'sento'], path: 'Games/3DFPS.html', thumb: 'https://3dfps-image.edgeone.dev/file.png' },
   { id:63, title: '伝統色Q', genre: ['casual', 'original'], path: 'Games/伝統色Q.html', thumb: 'https://dento-q.edgeone.dev/file.png' },
   { id:63, title: 'Sim World', genre: ['casual', 'original', 'simulator'], path: 'Games/SimWorld.html', thumb: 'https://sim-world-image.edgeone.dev/file.png' },
    { id:64, title: 'Draw Joust', genre: 'casual', path: 'Games/Draw Joust.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAlR_BjxQ.png' },
@@ -93,7 +93,8 @@ const games = [
   { id:69, title: 'CityDefense', genre: 'casual', path: 'Games/City Defense.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToy6WF7IvDu9gUrtsCjyK9eiWxNGP7HToSXATIyINbxS7uxp3S6TxTuKsp&s=10' },
   { id:70, title: 'Offroad Mountain Bike', genre: 'casual', path: 'Games/Offroad Mountain Bike.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVA1t_BjxQ.png' },
   { id:71, title: 'Vex 1', genre: ['casual' ,'music'], path: 'Games/Vex 1.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQB0MhGDU.png' },
-  { id:72, title: 'Webblox', genre: 'casual', path: 'Games/webblox.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqiRZSrarQ7sk2G9gw5Ubbxmk1PW-h82PW2QaWclc0tQ&s=10' }
+  { id:72, title: 'Webblox', genre: 'casual', path: 'Games/webblox.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqiRZSrarQ7sk2G9gw5Ubbxmk1PW-h82PW2QaWclc0tQ&s=10' },
+  { id:73, title: 'Awesome Tanks', genre: ['casual' , 'sento'], path: 'Games/Awesome Tanks.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkSLV9-KIYhnu1I9B4guwdU70p_XIcJs4-YKd1OYmcnA&s=10' }
   
   
   
@@ -114,7 +115,8 @@ const genreLabels = {
   sport: 'スポーツ',
   shooting: 'シューティング',
   original: 'PlayOff!オリジナル',
-  music: '音ゲー'
+  music: '音ゲー',
+  sento: '戦闘'
 };
 
 const genreOrder = [
