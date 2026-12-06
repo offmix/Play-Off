@@ -5,7 +5,7 @@
 const sectionConfig = {
   popularGamePaths: [
     'Games/Brawl Simulator 3D.html',
-    'Games/Mr.Racer.html',
+    'Games/webblox.html',
     'Games/subway-surfers.html',
     'Games/3DFPS.html'
   ],
@@ -89,7 +89,13 @@ const games = [
   { id:65, title: 'Draw the Hill', genre: 'casual', path: 'Games/Draw the Hill.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXClp_BjxQ.png' },
   { id:66, title: 'Flip Master', genre: 'casual', path: 'Games/Flip Master.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC19_BjxQ.png' },
    { id:67, title: 'Mega Car Jumps', genre: ['casual' ,'racing'], path: 'Games/Mega Car Jumps.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC1R_BjxQ.png' },
-  { id:68, title: 'Magictiles3', genre: ['casual' ,'music'], path: 'Games/Mega Car Jumps.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC1R_BjxQ.png' }
+  { id:68, title: 'Magictiles3', genre: ['casual' ,'music'], path: 'Games/Mega Car Jumps.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RXC1R_BjxQ.png' },
+  { id:69, title: 'CityDefense', genre: 'casual', path: 'Games/City Defense.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToy6WF7IvDu9gUrtsCjyK9eiWxNGP7HToSXATIyINbxS7uxp3S6TxTuKsp&s=10' },
+  { id:70, title: 'Offroad Mountain Bike', genre: 'casual', path: 'Games/Offroad Mountain Bike.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVA1t_BjxQ.png' },
+  { id:71, title: 'Vex 1', genre: ['casual' ,'music'], path: 'Games/Vex 1.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQB0MhGDU.png' },
+  { id:72, title: 'Webblox', genre: 'casual', path: 'Games/webblox.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqiRZSrarQ7sk2G9gw5Ubbxmk1PW-h82PW2QaWclc0tQ&s=10' }
+  
+  
   
 ];
 
