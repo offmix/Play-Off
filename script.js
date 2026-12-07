@@ -94,7 +94,7 @@ const games = [
   { id:70, title: 'Offroad Mountain Bike', genre: 'casual', path: 'Games/Offroad Mountain Bike.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RVA1t_BjxQ.png' },
   { id:71, title: 'Vex 1', genre: 'casual', path: 'Games/Vex 1.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RQB0MhGDU.png' },
   { id:72, title: 'Webblox', genre: 'casual', path: 'Games/webblox.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqiRZSrarQ7sk2G9gw5Ubbxmk1PW-h82PW2QaWclc0tQ&s=10' },
-  { id:73, title: 'Awesome Tanks', genre: ['casual' , 'sento'], path: 'Games/Awesome Tanks.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkSLV9-KIYhnu1I9B4guwdU70p_XIcJs4-YKd1OYmcnA&s=10' }
+  { id:73, title: 'Awesome Tanks', genre: ['casual' , 'sento'], path: 'Games/Awesome Tanks.html', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkSLV9-KIYhnu1I9B4guwdU70p_XIcJs4-YKd1OYmcnA&s=10' },
   { id:74, title: 'DOOM', genre: ['shooting' , 'sento'], path: 'Games/DOOM.html', thumb: 'https://gn-math.dev/s/EE0_FEFXflkgVgdiHT0MUT4GRx40BDFYHjgfOgwXKAtfQjcEN1ISORMnFlw4Fx0OPgA3RQNjFzURV2RWAl5_BjxQ.png' }
   
   
